@@ -1,0 +1,133 @@
+================================================================================
+ CHAPTER 6 - LESSON 5
+ AD CONSENT AND PRIVACY - THE BORING STUFF THAT'S MANDATORY
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  Nobody dreams of building an app so they can fill out privacy forms. But
+  skipping this can get your ads switched off or your account flagged.
+
+  Get it in, get it out of the way.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:06]  PROMPT 1  - two jobs in one prompt
+
+    I'm not ready to publish my app yet because I don't have my Google Play account, but I want to be ready. Add Google's UMP consent SDK so users in regions that require it see a proper consent form before ads, and make sure our ads respect whatever they choose. Show the form at the right moment in the app flow, and handle the case where someone declines. Also draft me a privacy policy for this app based on what it actually does - ads, analytics, crash reporting, subscriptions - so I can publish it on a web page and link it from the Play Console.
+
+    TWO JOBS:
+      1. THE THING THAT LIVES IN THE APP - the consent form
+      2. THE DOCUMENT THAT HAS TO LIVE ON THE INTERNET - the privacy policy
+
+    And notice "handle the case where someone declines". Without that, you get
+    a version where saying no breaks the app. NEVER SHIP THAT.
+
+    Also note it lists exactly what the app does: "ads, analytics, crash
+    reporting, subscriptions". The policy has to MATCH REALITY, so tell Claude
+    what reality is.
+
+    And the unblocker again: "I'm not ready to publish yet... but I want to be ready."
+
+[03:10]  PROMPT 2  - testing the unhappy path
+
+    Tap "Do not consent" and capture the result
+
+    Claude then verifies that the app STILL WORKS - the user gets
+    non-personalized ads instead.
+
+--------------------------------------------------------------------------------
+ WHY THIS IS MONEY, NOT JUST BOX-TICKING
+--------------------------------------------------------------------------------
+
+  Because your app shows ads, it collects some data. Because you will have
+  users all over the world, you are subject to privacy laws. The big one is
+  GDPR - the European data protection law. If you have users in Europe (and you
+  will), the law says you must ask for consent before showing PERSONALIZED ads.
+
+  SKIP IT AND GOOGLE CAN LIMIT OR STOP SERVING ADS TO YOUR EUROPEAN USERS.
+  That is not a legal slap on the wrist - that is your revenue dropping.
+
+  The good news: Google built a tool for exactly this and it plugs straight
+  into AdMob. It is called UMP - the User Messaging Platform, sometimes just
+  called the consent SDK. It shows the right form based on where the user is,
+  handles their choice, and passes that along to your ads automatically.
+
+  You set the message up ONCE in your AdMob account, and Claude wires up the
+  app side.
+
+--------------------------------------------------------------------------------
+ THE THREE PIECES YOU NEED
+--------------------------------------------------------------------------------
+
+  1. A CONSENT FORM for ads, through Google's UMP.
+     Notice WHEN it appears in the app: EARLY, before the first ad, because
+     that is what the law wants.
+     And notice the app still works perfectly if someone says no - they get
+     non-personalized ads, which pay a bit less, but you keep the user and you
+     keep your account clean.
+     NEVER BUILD THE VERSION WHERE DECLINING BREAKS THE APP.
+
+  2. A PRIVACY POLICY on a real web page.
+     Both Google Play and the ad networks require one. YOU CANNOT PUBLISH
+     WITHOUT IT. It sounds intimidating but it is routine - Claude drafts it
+     from what your app genuinely does, and your job is to host it somewhere
+     simple and free and link it in the Play Console.
+     THE ONE RULE: make sure it is honest and matches reality. A copied policy
+     describing an app you didn't build is WORSE than none at all.
+
+  3. AN HONEST DATA SAFETY DECLARATION in the Play Console.
+     Google makes you declare what data your app collects and shares.
+     THE SINGLE MOST IMPORTANT RULE: BE ACCURATE. Don't guess, don't downplay
+     it, don't tick boxes randomly to get it over with.
+     Google CROSS-CHECKS what you declare against what your app actually does -
+     they can see which libraries you shipped. A mismatch is a policy violation
+     that can get your app pulled.
+
+  Get these in place once, early, and they mostly sit there quietly keeping you safe.
+
+--------------------------------------------------------------------------------
+ WHAT THE POLICY CLAUDE DRAFTED ACTUALLY SAYS (worth reading, ~02:32)
+--------------------------------------------------------------------------------
+
+  Good drafts are specific about what is NOT collected, not just what is:
+    "What the app never collects. No name, no email address, no phone number..."
+    "...do not attempt to re-identify anyone from [the data]"
+    "Change your ad consent in Settings"
+    "...what you read in the app is always current."
+
+  Note that the app also gains an "Ad privacy options" entry in Settings so
+  users can change their mind later. Claude tests it at [04:36].
+
+
+--------------------------------------------------------------------------------
+ THE ONE USEFUL PROMPT FOR THE DATA SAFETY FORM
+--------------------------------------------------------------------------------
+
+  When you get to the Play Console and don't know what a library collects, don't guess. Ask:
+
+      what data does the AdMob SDK collect, and how should I answer Google's
+      Data safety form for it?
+
+  Claude knows what is in your project and will walk you through the categories.
+  That is a far better use of it than guessing and hoping.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (adjust the list of what your app does)
+I'm not ready to publish my app yet because I don't have my Google Play account, but I want to be ready. Add Google's UMP consent SDK so users in regions that require it see a proper consent form before ads, and make sure our ads respect whatever they choose. Show the form at the right moment in the app flow, and handle the case where someone declines. Also draft me a privacy policy for this app based on what it actually does - ads, analytics, crash reporting, subscriptions - so I can publish it on a web page and link it from the Play Console.
+
+--- 2 --- (for the Data safety form in the Play Console)
+what data does the AdMob SDK collect, and how should I answer Google's Data safety form for it?
+
+--- 3 --- (always test the unhappy path)
+tap "Do not consent" and confirm the app still works with non-personalized ads
+
+================================================================================
+ Think of it like insurance and seatbelts. Boring right up until it's the only
+ thing between you and disaster.
+================================================================================

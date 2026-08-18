@@ -1,0 +1,146 @@
+================================================================================
+ CHAPTER 3 - LESSON 7
+ FINDING NEW WAYS TO ADD ADS (SEARCH SCREEN)
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  Two goals at once: add a feature that genuinely makes the app better (search)
+  AND create a new place where an ad can live. That is the whole game.
+
+  From here on, I commit and push after every session. Assume it even  when it isn't said.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:46]  PROMPT 1
+
+    I want to remove the title and subtitle so the user gets to see more of the photos. i want to introduce a search feature - in that search feature i want to show a banner or a native ad.
+
+    Plain English, and it explains WHY ("so the user gets to see more of the photos"). Prompting used to require a rigid structure. It doesn't any more. Explain what you want and why you want it and you are fine 90% of the time.
+
+
+[04:16]  PROMPT 2  - correcting a design problem you can see
+
+    in the search screen let's replace the native ad with a simple banner because the native ad pushes the search results too far down. then commit and push
+
+    NOTE THE "BECAUSE". I constantly motivate my decisions. That is not
+    politeness - it gives Claude the reasoning so it can apply it elsewhere and
+    push back if the reasoning is wrong.
+
+
+--------------------------------------------------------------------------------
+ DECISION POINTS
+--------------------------------------------------------------------------------
+
+  Claude stops before writing anything: "two of your points have a genuine fork
+  that changes what I implement, so let me confirm rather than guess."
+
+[01:18]  Q: "Which title did you mean? There are two in the app."
+         Options:
+           - PAGE HEADER: 'the big "Wallpapers" title + "Tap a photo to preview
+             and apply" tagline at the very top. Removing it slides the photo
+             grid up so more rows show.'
+
+           - CAPTION ON EACH PHOTO: 'the title/subtitle overlaid on the bottom
+             of every thumbnail (with the dark gradient). Removing it shows the
+             full photo unobstructed.'
+
+           - REMOVE BOTH: "maximum photo visibility everywhere."
+         I PICK: the page header.
+
+         WHY: he only meant the big one at the top. Being vague created this
+         fork - but Claude asking is far better than Claude guessing.
+
+[01:30]  Q: "How should the search feature work?"
+         Options:
+           - INLINE SEARCH BAR: "A search bar at the top of the gallery that
+             filters the existing grid live as you type. No new screen; works
+             alongside the category chips. Simplest and most native."
+
+           - DEDICATED SEARCH SCREEN: "A search icon in the gallery that opens
+             a separate full screen search page with its own input and results
+             grid."
+
+         I PICK: dedicated search screen.
+         WHY: the inline bar is probably the BETTER user experience. But it gives you nowhere to put another ad. 
+	 A separate screen does. That is a real trade-off.
+
+[01:54]  Q: "Which ad type should appear in the search feature?"
+         Options: strip banner (reuses existing AdBanner) / native ad (styled
+         to blend into the results, like the in-feed one)
+         I PICK: native to start with - then reverse it (prompt 2).
+
+
+--------------------------------------------------------------------------------
+ THE RESULT - and what was wrong with it
+--------------------------------------------------------------------------------
+
+  GOOD: removing the header means you now see 4 full wallpapers plus 2 peeking
+  at the bottom. That peek is a strong signal that there is more below. Small change, real impact.
+
+  BAD, and you can see it on the phone:
+    - The native ad in search is HUGE - the first results are pushed way down.
+    - When you type, the keyboard lingers and covers the content.
+
+  Claude caught the keyboard problem itself before I typed anything:
+  "I added a fix so the keyboard dismisses - the 'Set wallpaper' button is no longer covered."
+
+  After the fix, the search banner is ~50-60dp instead of the native card's
+  180dp+, "so the first result row is fully visible with the next already peeking."
+
+  STILL NOT PERFECT: the banner sits quite close to the search field, and the
+  field is not strongly defined. Accidental clicks are not ideal and AdMob does
+  not love them. It is on the edge, but acceptable.
+
+--------------------------------------------------------------------------------
+ A DETAIL MOST PEOPLE WOULD MISS
+--------------------------------------------------------------------------------
+
+  Claude hides the gallery's top banner while the search screen is open,
+  because "a covered AdView still counts impressions."
+
+  Serving impressions nobody can see is exactly the kind of thing that gets an
+  AdMob account limited. You didn't ask. It did it anyway.
+
+  It also flagged the knock-on effect of the swap:
+    "since search no longer uses a native ad, your real ADMOB_NATIVE_UNIT_ID
+     (when you create it) now feeds only the in-feed grid ad again. The search
+     banner uses ADMOB_BANNER_UNIT_ID - the same unit as the gallery's top
+     banner - so it's already covered."
+
+  And it went back and corrected its own saved memory note, which still said
+  the search ad was native.
+
+
+--------------------------------------------------------------------------------
+ THE WARNING FROM THIS LESSON
+--------------------------------------------------------------------------------
+
+  I shipped an update a few days earlier that still had TEST ADS in it -
+  and Claude didn't tell me. I had to make a big fuss, after which Claude
+  wrote a rule into agents.md so it always checks certain things before handing
+  over the final .aab file for Google Play.
+
+  Lesson: Claude is proactive about a lot, but not everything. Build your own
+  pre-release checklist and make Claude run it every time.
+
+  And remember: Claude can handle the code, but you have to tell it what to
+  build. It is like having a personal chef with the skill to cook anything - if
+  you hand it strange ingredients, the dish won't work.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+I want to remove the title and subtitle so the user gets to see more of the photos. i want to introduce a search feature - in that search feature i want to show a banner or a native ad.
+
+--- 2 ---
+in the search screen let's replace the native ad with a simple banner because the native ad pushes the search results too far down. then commit and push
+
+================================================================================
+ This is not about stuffing in as many ads as possible. It is about weighing
+ options and building a way of thinking about the app you want to make.
+================================================================================

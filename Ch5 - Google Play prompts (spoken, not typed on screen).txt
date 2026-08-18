@@ -1,0 +1,284 @@
+================================================================================
+ CHAPTER 5 - PUBLISHING ON GOOGLE PLAY
+ THE PROMPTS FROM THIS CHAPTER
+================================================================================
+
+READ THIS FIRST
+  Chapter 5 is a "browser" chapter. Every lesson happens in the Google Play
+  Console or in Google's documentation - there is NO Claude Code session on screen.
+
+  So there are no on-screen prompts to copy. What there IS: three prompts the
+  lessons tell you to use, plus the checklist of things that will actually get
+  you rejected. Both are below.
+
+
+--------------------------------------------------------------------------------
+ THE PROMPTS THIS CHAPTER TELLS YOU TO USE
+--------------------------------------------------------------------------------
+
+FROM LESSON 5 - Signing and the AAB
+  (video: "5 sign aab.mp4", around 01:00)
+
+    build me a signed release AAB for Google Play, and walk me through creating the upload key
+
+  Claude knows the commands and it knows what Play expects. This works fine
+  even while your app is still com.example - the package name only becomes a
+  problem the moment you UPLOAD.
+
+
+FROM LESSON 4 - App content / Data safety
+  (video: "4 app content.mp4", around 05:30)
+
+    what data does the AdMob SDK collect, and how should I answer Google's Data safety form for it?
+
+  Claude can see what is in your project and will walk you through the
+  categories. Far better than guessing and hoping.
+
+
+FROM LESSON 7 - Going live / handling a rejection
+  (video: "7 going live.mp4", around 04:00)
+
+    <paste the whole rejection email>
+    what does this mean in plain English, and what specifically do I need to change?
+
+  When a rejection arrives, READ IT LITERALLY. The email names a specific
+  policy and usually a specific screen. Resist the urge to rewrite half your
+  app in a panic. Fix precisely what they named, then resubmit with a short,
+  polite note saying what you changed.
+
+
+--------------------------------------------------------------------------------
+ THE NUMBERS THAT DECIDE YOUR TIMELINE (lesson 1)
+--------------------------------------------------------------------------------
+
+  $25         Google Play developer account. ONE TIME, FOREVER. Not per year,
+              not per app. (Apple is $99 EVERY year whether you ship or not.)
+
+  PERSONAL vs ORGANIZATION account - choose carefully, it shapes everything after. 
+
+  IDENTITY VERIFICATION - government ID, your address, sometimes more. Not
+  instant, can take days, occasionally goes wrong and needs resubmitting.
+  START IT TODAY.
+
+  THE ONE THAT BLINDSIDES PEOPLE:
+    If you created your personal developer account AFTER 13 NOVEMBER 2023,
+    Google will not let you publish your first app to production until you have
+    run a CLOSED TEST WITH AT LEAST 12 TESTERS, OPTED IN CONTINUOUSLY FOR 14 DAYS.
+
+      12 is a minimum. Aim for 115 - people drop out and one drop-out
+        can cost you the whole run.
+      They must be 12 DISTINCT GOOGLE ACCOUNTS, not 12 devices.
+      OPTED IN means they clicked your link and actually INSTALLED the app
+        under that account. Someone on your email list who never installed is
+        not a tester.
+      The 14 DAYS MUST BE UNBROKEN. Google says outright it won't count
+        anyone who opts in, tests for less than 14 days, then opts out.
+
+    Then you APPLY FOR PRODUCTION ACCESS through a form. Google says that
+    review usually takes 7 days or less, though it can take longer.
+
+  REALISTIC TOTAL: account signup + ID verification (several days) + 14 days of
+  testing + up to a week for production access + the app review itself.
+  FOUR TO SIX WEEKS from deciding to publish to a stranger installing it.
+
+  THE FIX IS SIMPLE: open your account TODAY, get verified TODAY, so the clock
+  is already running while you do everything else.
+
+  This rule used to be 20 testers. Google reduced it to 12 at the end of 2024.
+  
+
+
+--------------------------------------------------------------------------------
+ THE PERMANENT DECISIONS (lesson 2)
+--------------------------------------------------------------------------------
+
+  FREE vs PAID is PERMANENT. Register as free and you can NEVER turn it into a
+  paid app - you'd have to publish a completely new app and abandon everything
+  attached to this one. Paid -> free is allowed; free -> paid is not.
+
+  CHOOSE FREE. Our money comes from ads and the VIP subscription, and free is
+  what gets you the downloads in the first place.
+
+  YOUR PACKAGE NAME is taken from the very first build you upload, and from
+  that moment it is LOCKED TO THIS APP PERMANENTLY. You can never change it,
+  never reuse it, and it must be unique across the entire Play Store.
+  "com.example" anything is REJECTED OUTRIGHT.
+
+  Convention: your domain backwards then your app - com.yourname.wallpapers.
+  You don't need to own the domain. Pick something that still makes sense when
+  you have ten apps.
+
+
+--------------------------------------------------------------------------------
+ THE STORE LISTING (lesson 3)
+--------------------------------------------------------------------------------
+
+  HARD LIMITS: app name 30 characters. Short description 80. Full description
+  4000. The first two matter most - the short description sits right under your
+  title and is often the only sentence anyone reads.
+
+  ASO LIVES HERE. People search in plain words - "wallpapers", "hd wallpapers",
+  "4k backgrounds". Your title should be your brand PLUS what the thing is.
+  Not just "Lumina", but "Lumina - HD Wallpapers".
+
+  DON'T KEYWORD-STUFF the description. A wall of comma-separated keywords reads
+  as spam to a human and Google punishes it. Write like you're describing the
+  app to a friend who asked what you've been building.
+
+  GRAPHICS: icon 512x512, feature graphic 1024x500, and 2 to 8 phone
+  screenshots.
+
+  USE ALL EIGHT. This is the most under-used thing on the entire store. Treat
+  them as a little sales deck - put a short caption across the top of each one
+  ("Thousands of HD wallpapers", "New designs every week", "Animated VIP
+  wallpapers"). Put your strongest image FIRST - that is the one shown in
+  search results beside your icon.
+
+  YOUR ICON has to be readable at fingernail size. Simple shape, strong
+  contrast, no small text. If you have to squint at it on your own phone, redo it.
+
+  Your listing is NOT write-once. It is one of the easiest things to improve
+  later - no new build, no review.
+
+--------------------------------------------------------------------------------
+ APP CONTENT - the forms nobody warns you about (lesson 4)
+--------------------------------------------------------------------------------
+
+  Privacy policy. Ads declaration. App access. Content rating. Target audience.
+  Data safety. All must be green before you can publish.
+
+  ONE RULE RUNS THROUGH ALL OF IT: TELL THE TRUTH.
+
+  - Your app contains ads. SAY YES. The "contains ads" label is entirely normal
+    and nobody minds. Lying here to look cleaner is a fast way to get flagged.
+
+  - CONTENT RATING is a questionnaire from an outside body. For a wallpaper app
+    it is mostly a long row of "no" - but if any of your images are even
+    slightly suggestive, that changes your answers.
+
+  - TARGET AUDIENCE - a trap. If you include CHILDREN, an entire extra rulebook
+    lands on you: the Families policy, restrictions on which ads you may show,
+    extra design requirements, and a much harsher review. Unless you are
+    deliberately building a kids' app, TARGET ADULTS.
+
+  - DATA SAFETY is the big one. Google cross-checks what you declare against
+    what your app actually does - they can see which libraries you shipped.
+    Tick "we don't collect anything" while AdMob and Firebase sit inside your
+    app collecting things, and that mismatch can get your app pulled.
+
+  ALMOST NOBODY GETS REMOVED FOR BEING EVIL. THEY GET REMOVED FOR BEING
+  CARELESS ON A FORM.
+
+
+--------------------------------------------------------------------------------
+ SIGNING AND THE AAB (lesson 5)
+--------------------------------------------------------------------------------
+
+  You upload an AAB (Android App Bundle), not an APK. Google uses it to build a
+  smaller, tailored download for each user's phone. You still use an APK to
+  test on your own device.
+
+  USE PLAY APP SIGNING. Google holds the real app signing key in their vault;
+  you keep a separate UPLOAD KEY. If you ever lose your upload key, Google can
+  reset it. If you OPT OUT of Play App Signing you are entirely on your own
+  with no way back.
+
+  BACK UP YOUR KEYSTORE. Multiple places - cloud storage, a password manager,
+  an external drive. AND BACK UP THE PASSWORD WITH IT, because a keystore you
+  can't unlock is exactly as useless as one you lost. Treat it like the deed to
+  your house.
+
+  TWO SMALL THINGS THAT TRIP UP EVERYBODY ONCE:
+    versionName is the friendly one users see - 1.0, 1.1, 2.0.
+    versionCode is a plain whole number Google uses to tell builds apart, and
+    IT MUST INCREASE EVERY SINGLE TIME YOU UPLOAD. Reuse one and Play refuses
+    the build.
+
+
+--------------------------------------------------------------------------------
+ TESTING TRACKS (lesson 6)
+--------------------------------------------------------------------------------
+
+  INTERNAL TESTING  up to 100 testers, out in minutes, essentially no review.
+                    Live here while you are still finding bugs.
+  CLOSED TESTING    a specific invited list. Gets reviewed. THIS is the one
+                    that satisfies the 12-testers-for-14-days requirement.
+  OPEN TESTING      anyone with the link. Your app appears publicly with an
+                    early-access label.
+  PRODUCTION        the real store.
+
+  FINDING 12 REAL HUMANS IS HARDER THAN WRITING THE APP. Honest options:
+    - People who owe you a favour. BE SPECIFIC: "can you test my app" gets
+      ignored. Send the link, say it takes two minutes, say install it and
+      LEAVE IT INSTALLED, and say explicitly not to remove it for two weeks.
+      Most people fail at that last part purely because nobody told them.
+
+    - Communities of developers in the same position (Reddit, Discord) who test
+      each other's apps. Completely legitimate and very common.
+
+    - AVOID anyone selling you twelve testers for a fee. Some are fine, plenty
+      are bot farms, and if Google decides those accounts are fake you have a
+      policy problem on the account your entire business sits on.
+
+  USE THE 14 DAYS, don't just wait it out. It is free feedback from real
+  people on real phones you have never held. Ask what confused them, whether
+  anything crashed, whether the paywall felt fair. Watch Crashlytics and fix what shows up.
+
+--------------------------------------------------------------------------------
+ GOING LIVE (lesson 7)
+--------------------------------------------------------------------------------
+
+  COUNTRIES: go worldwide unless you have a specific reason not to. You have
+  Spanish and Portuguese in the app now - let those countries reach you.
+
+  STAGED ROLLOUT: release to a slice, say 20%, not 100%. If something is badly
+  wrong it only reaches a fifth of your users and you can halt it. On a first
+  launch with no users it feels pointless - build the habit now anyway, because
+  on your first update to a real user base it is the thing that saves you.
+
+  REVIEW TIMES: anything from a few hours to several days. Your FIRST
+  submission on a new account is almost always the slowest, because they are
+  reviewing YOU as much as the app. DON'T PANIC ON DAY TWO, AND DON'T SUBMIT
+  AGAIN - duplicate submissions push you back down the queue.
+
+  THE REJECTIONS THAT ACTUALLY CATCH PEOPLE:
+    - privacy policy link is dead, or describes a different app
+    - Data safety declaration doesn't match what the app really collects
+    - something crashes, or a button goes nowhere (a reviewer DOES open it and
+      tap around)
+    - screenshots show things the app doesn't do
+    - for a wallpaper app: an image you don't have the rights to. That one
+      escalates well beyond a rejection.
+
+  Rejection is normal, not a black mark. It happens to experienced developers.
+
+
+--------------------------------------------------------------------------------
+ AFTER LAUNCH (lesson 8)
+--------------------------------------------------------------------------------
+
+  ALWAYS READ UNINSTALLS NEXT TO INSTALLS. 100 installs and 90 uninstalls is a
+  very different day from 105.
+
+  IGNORE THE SHAPE OF THE GRAPH IN YOUR FIRST WEEK. The numbers will be tiny
+  and jumpy and mean almost nothing. Don't redesign your app because Tuesday
+  was quiet.
+
+  ANDROID VITALS is the section most beginners never open and it is the most
+  important one here. Google measures your app's technical health on real
+  devices. Two numbers matter: your CRASH RATE and your ANR RATE (Application
+  Not Responding - the app freezing rather than closing).
+  Cross Google's thresholds and they don't merely tell you - THEY CAN QUIETLY
+  REDUCE HOW VISIBLE YOUR APP IS IN THE STORE. A stability problem turns off
+  your free traffic.
+
+  REPLY TO YOUR REVIEWS. Your replies are public. Someone leaves two stars
+  saying it crashed, you reply politely that it's fixed in the latest version,
+  and every future visitor sees a developer who actually answers. People
+  frequently go back and RAISE their rating after a good reply. Five minutes a
+  week, and it moves the number that drives your downloads.
+
+================================================================================
+ The day it goes live feels enormous, and it should. But it isn't the finish
+ line - it's the day you finally start getting real information.
+================================================================================

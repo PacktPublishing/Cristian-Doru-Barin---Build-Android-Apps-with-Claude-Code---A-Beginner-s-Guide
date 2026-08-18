@@ -1,0 +1,218 @@
+================================================================================
+ CHAPTER 2 - LESSON 4
+ MAKE CLAUDE OPTIMIZE OUR APP AND SAVE OUR PROGRESS ON GITHUB
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  The app goes from 18 MB to 1.63 MB. Three prompts. And the single most
+  important prompting habit in the whole course shows up here:
+
+      ASK FOR OPTIONS INSTEAD OF GIVING ORDERS.
+    "If you're confident in your messages, Claude will NOT push back!"
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:40]  PROMPT 1  - the one to copy
+
+    I want to make the images smaller in size so the app downloads faster. what options do we have?
+
+    LOOK AT THE STRUCTURE. Three parts:
+      1. WHAT   - make the images smaller
+      2. WHY    - so the app downloads faster  (this is the important bit)
+      3. HOW?   - what options do we have
+
+    "Smaller" is ambiguous on purpose - it could mean fewer pixels or fewer
+    kilobytes. By stating the GOAL ("downloads faster") I let Claude pick
+    the right kind of smaller. And by asking for options, he gets a comparison
+    instead of a guess.
+
+    IF I HAD SAID "convert them all to jpeg", Claude would have done exactly
+    that, 9 times out of 10, without pushing back - and he would have missed
+    the fact that images were never the problem.
+
+    I know this topic well (JPEG vs TinyPNG vs WebP). I STILL asked.
+
+
+[06:06]  PROMPT 2  - getting a handoff prompt for a fresh session
+
+    for #3 give me a prompt that I can use in a separate conversation
+
+    A long session degrades quietly. Rather than continuing a big new feature
+    in a tired session, ask Claude to write you a self-contained prompt to
+    paste into a new one. (Claude's answer to this is quoted below - study it.)
+
+
+[06:20]  PROMPT 3  - saving before switching
+
+    no. instead let's push and commit so our progress so far is saved on github. after that I will run your prompt in a new conversation, but for now I want this state saved.
+
+    Claude had offered to also write a "hosting setup" companion prompt.
+    I decline and save first. Note the pattern: FINISH ONE THING, SAVE,
+    THEN START THE NEXT.
+
+
+--------------------------------------------------------------------------------
+ THE ANSWER THAT REFRAMED THE QUESTION
+--------------------------------------------------------------------------------
+
+  Claude did not just shrink images. It investigated first, then said:
+
+    "Here's what I found - and it reframes the question in a useful way.
+     The install size is dominated by CODE, not images."
+
+  It also spotted the actual culprit: material-icons-extended in the
+  dependencies pulls in thousands of icons, and isMinifyEnabled was
+  false even in release.
+
+  THIS IS WHY YOU ASK FOR OPTIONS. If you had ordered "make the images
+  smaller", you would have spent a session saving 900 KB and never found the
+  15 MB sitting in plain sight.
+
+
+--------------------------------------------------------------------------------
+ THE FOUR OPTIONS CLAUDE OFFERED
+--------------------------------------------------------------------------------
+
+  A. JPG -> WebP, lossy q=80
+     25-35% smaller at visually identical quality. Native since API 18
+     (minSdk 26 is fine). Saves ~0.5 MB. Easiest, no code changes.
+
+  B. Downscale
+     Current images are 2600px tall vs the phone's 2400. About right for QHD
+     phones and launcher parallax (wallpapers want to be wider than the
+     screen). Cutting to 1080-wide would look soft on higher-res devices.
+     Not much to gain without quality loss.
+
+  C. AVIF
+     ~50% smaller than JPG, but native decode is API 31+ only. With minSdk 26
+     it breaks on Android 8-11 unless you add a decoder like Coil.
+
+  D. On-demand downloads from a server.
+
+  PLUS the thing nobody asked about:
+     "Enabling R8 on the release build does far more than any image tweak."
+
+     "typically takes the download from ~18 MB to ~4-7 MB - ~10x the savings
+      of the image work, and it's a config change, not a redesign."
+
+
+--------------------------------------------------------------------------------
+ DECISION POINT at [03:32]
+--------------------------------------------------------------------------------
+
+  Q (on screen): "Which size-reduction work should I implement now?"
+  Options: Enable R8 + shrinkResources / Convert images to WebP /
+           Plan on-demand downloads
+
+  I PICK: ALL THREE (it is a multi-select)
+  Claude replies: "Great - I'll do all three: (1) R8 + resource shrinking,
+  (2) WebP conversion, and (3) an on-demand download design."
+
+  Claude had already recommended doing them in impact order. When Claude gives
+  you a recommendation with reasoning attached, taking it is usually right.
+
+
+--------------------------------------------------------------------------------
+ THE ACTUAL NUMBERS
+--------------------------------------------------------------------------------
+
+  Debug APK (what we first measured)          18.3 MB
+  Release, no R8, JPG images (clean baseline) 11.76 MB
+  Release + R8 + shrinkResources + WebP        1.63 MB      <- 86% smaller
+
+  Where it came from:
+    classes.dex   ~15 MB  ->  760 KB   (R8 tree-shook material-icons-extended)
+    images        1611 KB ->  708 KB   (WebP q82: stars 856->384, ocean 755->324)
+
+  Note Claude's own reaction: "WebP wins are bigger than expected - the source
+  JPGs were saved at high quality."
+
+  And its caution after such a dramatic cut:
+    "That number is dramatic enough that I need to verify the app still runs -
+     R8 can break things."
+  It then signed, installed, launched, checked logcat AND took a screenshot to
+  confirm the images decoded without banding. Nobody asked it to.
+
+
+--------------------------------------------------------------------------------
+ THE HANDOFF PROMPT CLAUDE WROTE (this is the real gold of this lesson)
+--------------------------------------------------------------------------------
+
+  When you ask Claude for "a prompt I can use in a separate conversation", this
+  is the quality you get back. Study the shape - you can write these yourself:
+
+    Implement on-demand wallpaper delivery for the Android app at
+    "C:\apps\wallpaper app - android".
+    Read docs/on-demand-wallpapers.md first - it's the agreed design. Follow it.
+
+    ## Current state
+    Kotlin + Jetpack Compose (Material3), minSdk 26, targetSdk 35, R8 enabled
+    on release. A hardcoded list of wallpapers (currently 2), a grid screen, a
+    detail screen, and "apply" via WallpaperManager + BitmapFactory.decodeResource.
+
+    ## Goal
+    Ship a tiny APK that downloads wallpapers on demand from a remote catalog,
+    instead of bundling them. Keep the current look and the grid/detail/apply
+    flow working.
+
+    ## Requirements / decisions (don't re-litigate these)
+    - Load remote images with Coil 3. Replace painterResource with AsyncImage.
+    - Add a remote catalog.json (id, title, subtitle, thumb URL, full URL,
+      width, height) parsed with kotlinx.serialization.
+    - Grid loads thumbnails; detail loads full-res; apply uses the cached
+      full-res file. Not decodeResource anymore.
+    - Add uses-permission android.permission.INTERNET
+    - Make the catalog/image base URL a single configurable constant with a
+      clear TODO - I'll host the files later.
+    - Keep the two current wallpapers bundled as an OFFLINE FALLBACK.
+      Show proper loading, error, and empty/offline states.
+    - Add a WallpaperRepository that fetches + caches the catalog.
+
+    ## Build / run / verify (this machine)
+    JAVA_HOME="C:\Program Files\Android\Android Studio\jbr". Nothing is on PATH.
+    Build+run on the REAL phone: adb device 192.168.0.96:5555 (already
+    authorized). After building, actually launch it on the phone and screenshot
+    to confirm the grid loads, a detail screen opens, and there are no crashes
+    in logcat.
+
+  THE FOUR PARTS TO STEAL: current state / goal / requirements marked
+  "don't re-litigate these" / how to build and verify on THIS machine.
+
+
+--------------------------------------------------------------------------------
+ TWO THINGS CLAUDE FLAGS AT THE END
+--------------------------------------------------------------------------------
+
+  - "The release APK I installed is signed with the debug key (just to test it
+     on your phone). For Play, you'll sign with your own release/upload key."
+  - "For Play specifically, build an App Bundle (.aab) instead of an APK."
+
+  Also the rule of thumb from the design doc:
+    "stay bundled up to ~10-15 wallpapers. Past that, move to on-demand so the
+     APK stays tiny and users download only what they view."
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+I want to make the images smaller in size so the app downloads faster. what options do we have?
+
+--- 2 ---
+for #3 give me a prompt that I can use in a separate conversation
+
+--- 3 ---
+no. instead let's push and commit so our progress so far is saved on github. after that I will run your prompt in a new conversation, but for now I want this state saved.
+
+--- THE PATTERN TO REUSE ON ANY TASK ---
+I want to <goal> so that <why it matters to my users>. what options do we have?
+
+================================================================================
+ If you have a bad idea, Claude is very likely not going to tell you.
+ Models don't like to give bad news or question you. But if you ASK for help,
+ they are happy to provide it.
+================================================================================

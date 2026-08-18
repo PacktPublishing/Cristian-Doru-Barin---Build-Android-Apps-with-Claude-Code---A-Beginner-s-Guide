@@ -1,0 +1,169 @@
+================================================================================
+ CHAPTER 1 - LESSON 12
+ HOW TO WORK WITH CERTAINTY - SAVE, BACK UP, ROLL BACK
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  You set up GitHub from zero: account, login, first commit, first push.
+  You only do this ONCE. After that, backing up your work is two words:
+  "commit" and "push".
+
+  Think of it like a video game. Before a hard boss, you save. If you die, you
+  load the save. Same thing here - every time something works, save a checkpoint.
+
+  You do NOT need to learn git. No branches, no merges, no pull requests.
+  You need exactly three things:
+    1. Save a checkpoint when something works
+    2. Go back to a checkpoint if something breaks
+    3. Keep a backup online in case your computer dies
+
+
+--------------------------------------------------------------------------------
+ BEFORE YOU START 
+--------------------------------------------------------------------------------
+
+  - Correct folder selected (first-website)
+  - Bypass permissions is on
+  - Model + effort level are what you want
+  - Session usage is at 9%
+  This is a NEW session. Good habit: one session per task.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[02:28]  PROMPT 1
+
+    I want to backup this project on GitHub. help me create and connect my account
+
+    Note the spelling and the casual phrasing. It does not matter. Claude
+    understands. Do not waste time polishing your prompts.
+
+
+[04:50]  PROMPT 2  (after you create the GitHub account in your browser)
+
+    I have signed up and the account is confirmed. you continue with the process. I didn't do step 3
+
+    THIS IS THE INTERESTING ONE. Claude gave 3 manual steps. I did steps 1 and 2 and simply told Claude to do step 3 itself - and it did, with a background device-flow login. If a step looks tedious, ask Claude to do it.
+
+    Trade-off: every extra message burns fuel. If you want to save usage, just run the command yourself. But you are allowed to push back.
+
+
+[06:32]  PROMPT 3  (the trust-but-verify prompt)
+
+    just to check - this version of the website is now on github?
+
+    When in doubt, ask. Burning a little fuel is much cheaper than not knowing
+    where your project stands. Claude verified against the actual remote and
+    showed the proof: working tree clean, same commit ID (8c9128a) on both sides.
+
+
+--------------------------------------------------------------------------------
+ DECISION POINTS - what Claude asks and what I answer
+--------------------------------------------------------------------------------
+
+[02:48]  Q: Private or public repository?
+         Options on screen:
+           - Private (only me)  "Recommended for a first project. Only you can
+             see the code. You can make it public later anytime."
+           - Public (anyone)    "Good if you want to share it or show it off as
+             a portfolio piece."
+
+         I PICK: Private
+         WHY: In most cases you want private. Pick public only if you are job
+         hunting and want it as a portfolio piece.
+
+[03:06]  Q: How do you want to connect to GitHub?
+         Options on screen:
+           - Install GitHub CLI (easiest)  "It logs in through your browser with
+             one click - no passwords or tokens to copy. Best for beginners."
+           - Use a token manually  "More steps, more room for error."
+       
+	 I PICK: Install GitHub CLI (easiest)
+         WHY: Claude marks one option "easiest". Take the hint.
+
+         IF YOU ARE UNSURE ABOUT ANY CHOICE LIKE THIS, there is a third box:
+         "Type your own answer here". Use it. Type something like:
+           I don't understand this choice, I'm a beginner, help me choose
+         This always works.
+
+[03:20]  Q: What name should appear as the author of your commits?
+         Options: "Cristian Barin" (guessed from the email) / "Let me type a username"
+         
+	 I PICK: Let me type a username
+         WHY: doesn't matter for a test project. For real work, pick the name
+         you want on your public history.
+
+
+--------------------------------------------------------------------------------
+ THE MANUAL PART - what only you can do (Claude lists it at 04:04)
+--------------------------------------------------------------------------------
+
+  Claude is upfront: "I can't create the GitHub account for you - that has to
+  happen in your browser (it needs a password you choose, a captcha, and email
+  verification)."
+
+  1. Go to https://github.com/signup
+  2. Enter your email, choose a password, pick a username
+     (this becomes part of your web address: github.com/yourusername)
+  3. Solve the puzzle, check your email for the verification code
+  4. Country/Region is required
+  5. Copilot Free and email preferences - your call
+
+  Step 3 in Claude's list was "open PowerShell and run gh auth login".
+  I skipped it and asked Claude to handle it. Claude ran the device-flow
+  login in the background instead. See PROMPT 2.
+
+
+--------------------------------------------------------------------------------
+ THE QUEUED-MESSAGE TRAP (watch around 05:12)
+--------------------------------------------------------------------------------
+
+  While Claude is busy working, anything you type gets QUEUED, not read.
+  I typed "done" while Claude was already mid-process - the message just
+  sat there. By the time Claude would have read it, it was irrelevant.
+
+  Fix: click the X next to the queued message to remove it. It saves fuel and
+  avoids confusing Claude. The message colour changes when Claude actually
+  picks it up.
+
+
+--------------------------------------------------------------------------------
+ THE TWO WORDS YOU ACTUALLY NEED FROM NOW ON
+--------------------------------------------------------------------------------
+
+  COMMIT  = save a checkpoint on your computer
+  PUSH    = upload that checkpoint to GitHub so it is safe in the cloud
+
+  Claude also shows you the manual version if you ever want it (06:16):
+      git add -A
+      git commit -m "Describe what you changed"
+      git push
+
+  But you never have to type these. Just say "commit and push".
+
+  IMPORTANT: GitHub only updates when you PUSH. Edits stay on your computer
+  until then.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+I want to backup this project on GitHub. help me create and connect my account
+
+--- 2 ---
+I have signed up and the account is confirmed. you continue with the process. I didn't do step 3
+
+--- 3 ---
+just to check - this version of the website is now on github?
+
+--- BONUS: use this any time a choice confuses you ---
+I don't understand this choice, I'm a beginner, help me choose
+
+================================================================================
+ Saving and loading is not enough. If your SSD dies, you are done. That is why
+ the code has to go online, not just into a local save.
+================================================================================

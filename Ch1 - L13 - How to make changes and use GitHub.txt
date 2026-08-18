@@ -1,0 +1,138 @@
+================================================================================
+ CHAPTER 1 - LESSON 13
+ HOW TO MAKE CHANGES AND USE GITHUB
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  You make real changes to the site, save them as checkpoints, and then LOAD an
+  old checkpoint - the "load game" move. Six prompts, and one of them is a must
+  watch 4 minutes in the whole course: Claude struggling with a task that
+  should take 60 seconds.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[01:00]  PROMPT 1
+
+    I want to see the current version of the website
+
+    I restarted my computer and I didn't know if the preview URL was still
+    the same. I states my OBJECTIVE instead of asking a technical question.
+    Claude replies with a long mini-essay for what should be one link - a good
+    early example of Claude being a chatterbox and burning fuel.
+
+
+[01:08]  PROMPT 2  - the big one
+
+    change the design of the site to a dark theme
+
+    This is the test of the whole GitHub system: make a big visual change, then roll it back later.
+
+
+[05:22]  PROMPT 3  - when it looks like nothing happened
+
+    I don't see the changes
+
+    Claude reported "done" at 03:36 but the browser still showed the old design.
+    Claude had actually said to hard-refresh with Ctrl + Shift + R, and I
+    missed it after staring at the screen. The real cause: the preview
+    environment caches CSS aggressively.
+
+    FIX YOU SHOULD KNOW:  Ctrl + Shift + R  (hard refresh)
+    Try that BEFORE you tell Claude something is broken.
+
+
+[05:52]  PROMPT 4  - saving the checkpoint
+
+    commit this as our dark version and push it
+
+    Result: commit 4f6f1fc "Switch site to dark theme". Only styles.css changed,
+    exactly as expected. You now have TWO saved versions on GitHub.
+
+    TIP from the lesson: if you make a lot of visual changes, ask Claude to
+    include a screenshot in the commit description so you can tell versions
+    apart later.
+
+
+[06:40]  PROMPT 5  - the intelligence test
+
+    change the currency from $ to euro
+
+    WATCH WHAT CLAUDE DOES: it swaps the symbol but does NOT convert the values.
+    120 dollars becomes 120 euro. Earlier in the course it converted RON to USD
+    intelligently - this time it did not.
+
+    Same tool, same session, different behaviour. That is non-determinism, and
+    it is why you check the output instead of trusting the summary.
+
+
+[07:50]  PROMPT 6  - the "load game" move
+
+    I don't like it. go back to the light version of the website
+
+    This is the whole reason GitHub exists. Claude restores the exact
+    light stylesheet from the initial commit.
+
+    THE SURPRISE: Claude decides on its own to KEEP the euro prices. Normally
+    going back to a save point throws away everything after it. Claude assumed
+    you'd want to keep the currency change. Nobody asked it to. Check whether it
+    does the same for you.
+
+
+--------------------------------------------------------------------------------
+ THE HARD TRUTH IN THIS LESSON
+--------------------------------------------------------------------------------
+
+  A colour change is trivial. Claude wrote this code itself, minutes ago. The
+  file is small. The model is strong, the effort level is Extra, the context
+  window is nearly empty.
+
+  And it still hesitated, timed out a tool, and burned minutes.
+
+  Why? Nobody knows. Not your fault, not your setup. It is a bad session.
+  On your machine, the same prompt will probably fly through. Different
+  "snowflake", every time.
+
+  What you do about it: patience, hard-refresh before you panic, and commits
+  often enough that a bad session costs you minutes, not days.
+
+
+--------------------------------------------------------------------------------
+ HOW OFTEN SHOULD YOU COMMIT?
+--------------------------------------------------------------------------------
+
+  Up to you. You can be a maniac and save at every step, but most people save
+  when they finish a level or beat a boss - i.e. when a real change works.
+
+  And it is not only about being indecisive on design. Sometimes Claude
+  misunderstands you and starts changing unrelated things: you ask for a new
+  colour scheme and the map breaks, or the form stops sending emails. Commits
+  are a safety precaution, not a preference.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+I want to see the current version of the website
+
+--- 2 ---
+change the design of the site to a dark theme
+
+--- 3 ---
+I don't see the changes
+
+--- 4 ---
+commit this as our dark version and push it
+
+--- 5 ---
+change the currency from $ to euro
+
+--- 6 ---
+I don't like it. go back to the light version of the website
+
+================================================================================
+ Before you tell Claude it is broken: Ctrl + Shift + R.
+================================================================================

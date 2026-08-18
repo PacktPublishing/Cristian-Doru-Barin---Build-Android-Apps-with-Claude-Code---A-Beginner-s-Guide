@@ -1,0 +1,183 @@
+================================================================================
+ CHAPTER 4 - LESSON 5
+ SERVER-SIDE PUSH - WIRING UP FIREBASE AND FIRING A REAL ONE
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  The code was done last lesson. Now comes the cloud.
+  A real Firebase project, and at the end, a real "50% off" push.
+
+  This lesson also contains the worst Claude behaviour in the entire course.
+  I left it in on purpose.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:24]  PROMPT 1  - splitting the work deliberately
+
+    you do #1 and then for #2 open up the exact page where I need to click
+
+    Claude had listed steps for me to do. I push back on step 1 (do it
+    yourself) but accepts step 2 - BECAUSE I KNOW Claude will refuse to
+    generate the private key on its own. That is a safety refusal, not a bug.
+
+    LEARN WHERE THE LINE IS: Claude will drive a browser, fill forms and read
+    dashboards. It will NOT accept terms, solve captchas, or create credentials for you.
+
+
+[03:30]  PROMPT 2  - correcting Claude, twice
+
+    chrome is opened on this computer
+
+    ...and later, more firmly:
+
+    chrome is opened on this computer on windows and you're already logged in
+
+
+[03:56]  PROMPT 3  - the way out of the spiral
+
+    just give me the exact urls and fields. i'll click
+
+    WHEN CLAUDE IS SPIRALLING, STOP IT AND SHRINK THE TASK.
+
+[07:12]  PROMPT 4
+
+    I allowed notifications. I downloaded the json
+
+
+--------------------------------------------------------------------------------
+ DECISION POINT [03:04]
+--------------------------------------------------------------------------------
+
+  "Creating the project means accepting Google's terms and provisioning a GCP
+   project on your account. How do you want that handled?"
+
+    A. I CREATE IT, YOU ACCEPT TERMS
+       "I drive the console and fill the form, but stop and hand back to you at
+        any terms/consent checkbox so you accept it yourself. Then I register
+        the Android app and wire up the config."
+
+    B. YOU CREATE THE PROJECT, I DO THE REST
+       "You create an empty Firebase project yourself (30 seconds), tell me the
+        name, and I take over from registering the Android app onwards."
+
+    C. JUST OPEN THE PAGES, I'LL CLICK
+       "I open the exact console pages... and you do all the clicking. Then
+        paste me the config or let me read the download."
+
+  I PICK: A.
+
+
+--------------------------------------------------------------------------------
+ THE DISASTER - and the lesson inside it
+--------------------------------------------------------------------------------
+
+  WHAT WENT WRONG:
+    1. I forgot to open Chrome on this computer.
+    2. Claude runs on several of my machines and found a Chrome session open on a MAC instead.
+    3. I opened Chrome on Windows. Claude ignored it - it checked once, then went off down another path.
+    4. I opened the Firebase console myself. Claude still didn't see it.
+    5. Claude started SPIRALLING - hunting through my other accounts, other
+       sessions, listing private projects that had nothing to do with this one.
+    6. I had to STOP IT. First time in the whole course.
+    7. Even after being told plainly, Claude replied "let me recheck - the
+       browser list may have changed since I looked." Still nothing.
+
+  THE ACTUAL CAUSE, and this is the part that stings: Claude works with Chrome
+  but it needs the CLAUDE CHROME EXTENSION installed. I had done it so many
+  times on other machines that I assumed it was there. It wasn't.
+
+  AND CLAUDE NEVER SAID "the extension is missing." It spiraled instead.
+
+  It is so smart, so proactive, it fixes things before you ask - and it could
+  not tell you the one thing that would have solved this in ten seconds.
+
+  WHAT TO DO:
+    - Install the official Claude extension from the Chrome Web Store
+      (make sure it is the official one from claude.com - the ratings are horrible but it is the right one)
+    - Verify it with your email after installing
+    - Have Chrome OPEN on the machine you are working on
+    - Claude prefers Chrome above everything: no Firefox, no Safari, no Brave
+    - Claude likes to create its own tab GROUPS in Chrome (titled and coloured)
+      rather than using the tab you opened for it
+
+  AND THE GENERAL LESSON: when Claude starts going in circles, stop it and
+  reduce the task. Do not let it burn twenty minutes proving it can't do something.
+
+
+--------------------------------------------------------------------------------
+ WHAT YOU DO MANUALLY
+--------------------------------------------------------------------------------
+
+  [~06:00]  Claude opens the exact page where the only thing left is to press
+            "Generate" at the bottom. You press it.
+  [~06:40]  That downloads a .json file - a private service account key.
+  [~07:00]  Claude also wants you to enable notifications on the phone (it could do that itself, but it waits) and to confirm the json is
+            downloaded.
+
+  Read Claude's thoughts here if you're curious - it explains exactly what it needs and why.
+
+
+--------------------------------------------------------------------------------
+ THE PAYOFF
+--------------------------------------------------------------------------------
+
+  [~08:00] Claude sends a real promo. Firebase accepts it. Then the very human
+           line: "now - did it actually land?" A few seconds later it checks
+           for itself. And there it is on the phone: the half moon, a title and
+           a subtitle. A real campaign.
+
+  [08:18] It is not done. Remember the DEEP LINK - Claude taps the notification
+          itself and confirms you land in the VIP section, not the gallery.
+
+  [~09:00] Then the claim that actually matters, in its own words:
+    "The whole reason for data-only messages was 'a subscriber is never shown
+     a discount on what they already pay for.' I asserted it; let me prove it.
+     Your debug build can fake VIP via a long-press on the VIP chip."
+
+    It went back and PROVED its own earlier claim using the debug trick from
+    chapter 3. That is not a tool following instructions. That is a partner.
+
+  [09:58] It even caught itself nearly reporting a false pass and fixed the
+          test method.
+
+
+--------------------------------------------------------------------------------
+ THE CHECKLIST CLAUDE HANDS YOU AT THE END
+--------------------------------------------------------------------------------
+
+  Instead of just saying "done", it lists what is left before going public:
+
+    1. Finish the package rename properly - it is your permanent identity on the store
+    2. Put real prices on VIP
+    3. Use real ad IDs, with the privacy consent flow for Europe
+    4. Fill in the data-safety form
+    Plus one design decision it flags as yours to make.
+
+  That is this whole course in a single frame: the tool does the heavy lifting,
+  it tests it, it tells you the plain truth about what is left - and the final
+  call stays yours.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+you do #1 and then for #2 open up the exact page where I need to click
+
+--- 2 --- (when Claude can't see your browser)
+chrome is opened on this computer on windows and you're already logged in
+
+--- 3 --- THE ESCAPE HATCH WHEN CLAUDE IS SPIRALLING
+just give me the exact urls and fields. i'll click
+
+--- 4 ---
+I allowed notifications. I downloaded the json
+
+================================================================================
+ If Claude cannot see your browser: check that the Claude Chrome extension is
+ installed AND that Chrome is actually open on THIS machine.
+================================================================================

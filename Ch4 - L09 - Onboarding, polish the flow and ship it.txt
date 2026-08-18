@@ -1,0 +1,156 @@
+================================================================================
+ CHAPTER 4 - LESSON 9
+ ONBOARDING - POLISH THE FLOW AND SHIP IT
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  Six tiny prompts. Two visual fixes, one design decision, and the whole thing
+  safely on GitHub. This is the unglamorous half of building - and it is where
+  apps start feeling professional.
+
+--------------------------------------------------------------------------------
+ PROMPTS - all six, all short
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1
+
+    the grey text in the onboarding screens is hard to read. make it pure white
+
+    That is the WHOLE prompt. No file names, no colour codes.
+    Claude's answer: "Straightforward - those are all alpha-dimmed. Let me lift them."
+
+[00:52]  PROMPT 2
+
+    the live effect on screen 2 is hard to see. ramp it up so it's more visible
+
+
+[02:48]  PROMPT 3
+
+    bump the preview to alphaScale 1.3. then commit
+
+
+[04:32]  PROMPT 4
+
+    merge it into main
+
+
+[04:58]  PROMPT 5
+
+    push it
+
+
+[05:10]  PROMPT 6
+
+    delete the onboarding branch
+
+  THREE TINY COMMANDS AND THE DAY'S WORK IS SAFE ON GITHUB. That is exactly how
+  you want anything touching your history to behave: do what was asked, nothing
+  more, and say out loud what it did.
+
+--------------------------------------------------------------------------------
+ THE DESIGN LESSON HIDDEN IN FIX #1
+--------------------------------------------------------------------------------
+
+  Two lovely details in what Claude actually did:
+
+  1. The HEADINGS were already near-white. Claude made them PURE white anyway -
+     because if body text ends up brighter than the headings above it, your
+     visual hierarchy flips upside down. That is a designer's instinct, applied
+     automatically.
+
+  2. There was one grey line it did NOT touch: the small price under the yearly
+     plan, which lives in a component SHARED with the paywall. Claude said -
+     and this phrase is worth remembering - "rather than restyle the paywall
+     behind your back", it added an option so only onboarding gets the white
+     version.
+
+  THE TAKEAWAY: whenever you ask for a quick visual change, the real question is WHO ELSE USES THIS PIECE?
+
+--------------------------------------------------------------------------------
+ THE TENSION IN FIX #2 - the same effect, two jobs
+--------------------------------------------------------------------------------
+
+  Last lesson the whole point was SUBTLE - battery, elegance, restraint.
+
+  But onboarding is a STAGE. That screen exists for three seconds, precisely to
+  make someone go "ooh". The same effect has two different jobs in two
+  different places.
+
+  HOW CLAUDE SOLVED IT [~03:02] - it built a table:
+    Everyday version:   18 gentle pieces (unchanged)
+    Onboarding version: 34 pieces, nearly twice as bright, falling almost twice as fast
+  Same effect, one new dial: quiet for daily use, loud for the stage.
+
+  AND THE CLEVER PROOF: Claude can't see motion in a screenshot. So to prove
+  the drift was running, it took TWO CAPTURES THREE SECONDS APART and checked
+  that the pieces had moved. Then it reset the flow and left the phone sitting
+  on screen two so I could watch it live.
+
+--------------------------------------------------------------------------------
+ THE GAP CLAUDE FLAGS, UNPROMPTED [~04:02]
+--------------------------------------------------------------------------------
+
+  Onboarding now promises a livelier shimmer than the real wallpaper delivers.
+  Someone finishes the tour, opens their first VIP wallpaper, and wonders where
+  the fireworks went.
+
+  Claude offered two one-line fixes: brighten the everyday version a little, or
+  use the loud one everywhere. Then it handed the decision back:
+
+  IT'S MY PRODUCT, SO IT'S MY CALL -> "bump the preview to alphaScale 1.3"
+
+--------------------------------------------------------------------------------
+ A PLEASANT SURPRISE ABOUT BRANCHES [~04:32]
+--------------------------------------------------------------------------------
+
+  Claude did NOT commit to main. It quietly made a branch called "onboarding",
+  because committing straight to the default branch is something it holds off on.
+
+  One commit, six files, about 770 new lines.
+
+  And read the last line of its report: the phone is left with the tour
+  completed and the debug switch back on, "SAME AS I FOUND IT".
+  It cleaned up after itself.
+
+  Note also on PROMPT 5: it hadn't pushed earlier, because I hadn't asked.
+  It does what you say, not what it assumes.
+
+--------------------------------------------------------------------------------
+ BEFORE YOU MOVE ON: THE STRANGER TEST
+--------------------------------------------------------------------------------
+
+  Delete the app. Reinstall it. Watch the flow with fresh eyes.
+
+    - Does screen one feel welcoming?
+    - Does screen two make you go "ooh"?
+    - Can you get out of it easily?
+
+  Fix whatever feels off.
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+the grey text in the onboarding screens is hard to read. make it pure white
+
+--- 2 ---
+the live effect on screen 2 is hard to see. ramp it up so it's more visible
+
+--- 3 ---
+bump the preview to alphaScale 1.3. then commit
+
+--- 4 ---
+merge it into main
+
+--- 5 ---
+push it
+
+--- 6 ---
+delete the onboarding branch
+
+================================================================================
+ You now have an app that welcomes people, shows off its magic and asks for
+ money politely. What you CAN'T see yet is who subscribes, where people drop
+ off, and what crashes. Time to give yourself eyes.
+================================================================================

@@ -1,0 +1,129 @@
+================================================================================
+ CHAPTER 4 - LESSON 8
+ ONBOARDING - SELL THE BENEFITS IN 3 SCREENS
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  The first few screens somebody sees when they open your app - and the live
+  effect from last lesson does the selling for you.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1  - three screens, each with a job
+
+    Add a three-screen onboarding flow that shows only the first time the app opens. Screen one welcomes the user with a headline over a beautiful wallpaper and mentions that new wallpapers land every week. Screen two shows one of our VIP wallpapers with its subtle animated effect actually running, to show it off. Screen three presents the VIP subscription - animated wallpapers, exclusive designs, no ads - with the price, a clear subscribe button and a small skip option. Save that the user has seen onboarding so it never shows again.
+
+    THREE SCREENS, IN A DELIBERATE ORDER, WITH A JOB FOR EACH ONE.
+
+    And that LAST SENTENCE is the one most beginners forget: "Save that the
+    user has seen onboarding so it never shows again." Without it, your tour
+    plays every single launch and people uninstall.
+
+
+--------------------------------------------------------------------------------
+ WHY THREE SCREENS, AND WHY THAT ORDER
+--------------------------------------------------------------------------------
+
+  YOU ONLY GET ONE FIRST IMPRESSION. Someone downloads your app, they are
+  curious but also impatient. If they can't immediately see why this is worth
+  their time, they close it and never come back. A user who leaves in the first
+  ten seconds is a user you paid for and got nothing from.
+
+  Three is the sweet spot - enough to tell a little story, not so much that
+  people start hammering skip.
+
+    SCREEN 1 - the welcome and the big promise
+    SCREEN 2 - the WOW moment. The thing that makes you different, actually
+               happening in front of them.
+    SCREEN 3 - where you make your move.
+
+  It is like meeting someone new. You don't propose marriage in the first five
+  seconds. You have a nice conversation first, and then you ask for the date.
+
+
+--------------------------------------------------------------------------------
+ THE FIRST THING CLAUDE DOES - and why it matters [00:10]
+--------------------------------------------------------------------------------
+
+  Before writing anything new, it opens Confetti.kt - the effect from last
+  lesson. It is not going to write that animation again;
+  THAT IS WHAT A CODEBASE ACTUALLY IS: things you own that you can reuse.
+
+  And it is exactly why we built the effect BEFORE the sales pitch. If we had
+  done it the other way round, screen two would have had nothing to show.
+
+--------------------------------------------------------------------------------
+ THE BUG THAT CLAUDE CAUGHT BEFORE I DID [~03:45]
+--------------------------------------------------------------------------------
+
+  Screen three came out saying just "Start browsing". No prices, no subscribe
+  button. Where is the offer?
+
+  Claude spotted why before I did: the phone still had the DEBUG VIP SWITCH
+  on from lesson 3 (the long-press trick), so the app thought we were already
+  subscribed and politely skipped the pitch.
+
+  It said so, turned the override off ITSELF, and ran the flow again.
+
+  Then there was the real offer: yearly at $24.99 with a "SAVE 30%" badge,
+  monthly at $2.99, a gold subscribe button, and one small line under it:
+  "Maybe later".
+
+--------------------------------------------------------------------------------
+ "MAYBE LATER" IS NOT A DETAIL - IT IS LEGAL PROTECTION
+--------------------------------------------------------------------------------
+
+  Your onboarding NEEDS a clear way out. Trap people and two bad things happen:
+
+    1. They get frustrated and uninstall.
+    2. THE SCARY ONE: Google and Apple can REJECT or SUSPEND your app for a
+       paywall you can't get past.
+
+  Always leave a door to the free version. The people who skip will still see
+  your ads, and that is fine too.
+
+--------------------------------------------------------------------------------
+ THE PARAGRAPH IN CLAUDE'S REPORT WORTH YOUR FULL ATTENTION [~06:10]
+--------------------------------------------------------------------------------
+
+  "One thing I changed beyond the ask."
+
+  Screen three proudly said "No ads". Claude CHECKED, and it wasn't true - VIP
+  members would still get the banner, the ads in the grid, and the ad when the
+  app opens.
+
+  So instead of shipping a false promise, it made every one of those check the
+  subscription first, verified it on the phone BOTH WAYS, then told me about
+  it and OFFERED TO REVERT.
+
+  It treated our marketing copy as a promise the code has to keep - and it didn't do it silently, it flagged it.
+
+  The report also confirms the flow only ever shows once: skipping saves the
+  flag, a fresh launch goes straight to the wallpapers, and backing out
+  mid-tour doesn't burn your one chance.
+
+
+--------------------------------------------------------------------------------
+ WHAT IS STILL WRONG (and gets fixed next lesson)
+--------------------------------------------------------------------------------
+
+  1. The grey text is hard to read on those photos.
+  2. The star of the show - the drift on screen two - is so subtle you could
+     miss it completely, on the one screen that exists to show it off.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (swap the content for your app)
+Add a three-screen onboarding flow that shows only the first time the app opens. Screen one welcomes the user with a headline over a beautiful wallpaper and mentions that new wallpapers land every week. Screen two shows one of our VIP wallpapers with its subtle animated effect actually running, to show it off. Screen three presents the VIP subscription - animated wallpapers, exclusive designs, no ads - with the price, a clear subscribe button and a small skip option. Save that the user has seen onboarding so it never shows again.
+
+--- THE GENERIC SHAPE ---
+Add a three-screen onboarding flow that shows only the first time the app opens. Screen one welcomes the user with <the big promise>. Screen two shows <your wow moment> actually running. Screen three presents <the offer> with the price, a clear subscribe button and a small skip option. Save that the user has seen onboarding so it never shows again.
+
+================================================================================
+ Never ship a paywall with no way out. It is bad UX and it is a suspension risk.
+================================================================================

@@ -1,0 +1,129 @@
+================================================================================
+ CHAPTER 3 - LESSON 9
+ TECH DEBT - WHAT IT IS AND HOW IT APPLIES TO CLAUDE
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  A five-point design cleanup, and the most important idea in the chapter:
+  tech debt is basically dead, but DESIGN DEBT has replaced it - and that one  is on you.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:24]  PROMPT 1  - a numbered fix list
+
+    1) in the card, the second line is sometimes on multiple lines: red rock road for example. the line height for the description is far too large. set it to 150%. 2) the chips are too dull and easy to miss - improve their contrast; 3) the card has a 1 px stroke that's translucent. set it to 3 px. 4) when i click on vip I want to see the entire card without having to scroll. 5) set the yearly price to $24.99
+
+    LOOK AT THE DIFFERENCE BETWEEN THESE FIVE ITEMS:
+      #1, #3, #5 are PRECISE. I am a designer, so I use the right term
+        and the right number: "line height... set it to 150%", "1 px stroke...
+        set it to 3 px", "$24.99". Claude cannot misinterpret these.
+
+      #2 is VAGUE: "the chips are too dull... improve their contrast." That is
+        a gamble. Ideally you would hand over a Figma design or at least a
+        reference image.
+
+      #1 also names a concrete EXAMPLE ("red rock road for example") so Claude
+        can find the case immediately.
+
+    RULE: when you know the exact term and the exact value, use them. When you
+    don't, either give a reference or accept that Claude is guessing.
+
+
+[03:30]  PROMPT 2
+
+    build it and push to the phone
+
+
+[09:26]  PROMPT 3
+
+    open a PR into main
+
+
+--------------------------------------------------------------------------------
+ WHY $24.99 AND NOT $25.12
+--------------------------------------------------------------------------------
+
+  Claude's automatic calculation produced $25.12 (12 x $2.99 x 0.70 = $25.12).
+  Mathematically correct. Commercially wrong.
+
+  $25.12 makes people hesitate - it looks computed, not chosen. $24.99 shows
+  an actual human thought about it. People notice attention to detail even when
+  they can't name what they noticed.
+
+--------------------------------------------------------------------------------
+ THE BIG IDEA: TECH DEBT IS DEAD, DESIGN DEBT IS THE NEW PROBLEM
+--------------------------------------------------------------------------------
+
+  TECH DEBT, the old way:
+    Imagine your walls have mold and cracks. Real repairs mean tearing
+    everything down - the mess, the noise, the cost. Developers knew whole
+    parts of a system had to be rewritten, but the company said no, for good
+    reasons: the developer's plate was full, users were still paying, bugs were
+    manageable. 
+
+So banks, governments and airlines keep running antiquated systems. Slow, nasty, but it works.
+
+  WITH CLAUDE CODE that is largely gone. A new AdMob SDK comes out? You say
+  "update it and test it thoroughly", then ship. No heavy lifting, no big decisions, no fear of breaking things.
+
+  WHAT REPLACED IT: DESIGN DEBT. Or experience debt.
+    Claude designed everything in this app. There are no transitions, no small
+    details that warm your heart, no attention to detail. The background is
+    pure black, the font is basic, the chips are just... meh.
+
+    Nothing is horrible. You can read it, you can use it. It is just not
+    SPECIAL. Right now people can probably tell it was vibe coded.
+
+  Take this lesson and multiply it by 10. That is roughly what it takes to make
+  an app feel like a human put their heart into it.
+
+  WHAT I WOULD DO IF I HAD THE TIME:
+    - test 5 different typefaces and pick one
+    - try several transitions when you tap a wallpaper - a smooth animation
+    - design a cute mascot that greets you when you come back
+    - pick a bright, happy colour scheme that makes the app stand out
+    - add social icons and give a free VIP wallpaper for sharing the app
+
+  This is your homework. Do not show up with an app where Claude decided everything.
+
+  WHY IT MATTERS: this is why a lot of mobile developers fail. Their apps are
+  technically sound. They work. And the design is mediocre at best. There are
+  millions of apps out there - you need a story, a vibe, a mood. It is not
+  enough to deliver the action; the whole experience has to be lovely.
+
+
+--------------------------------------------------------------------------------
+ THE SEGUE INTO CHAPTER 4
+--------------------------------------------------------------------------------
+
+  At the end of this lesson I see something that looked like a crash -
+  maybe an ad flicker, maybe not. He asks Claude about it.
+
+  And that raises the question the next chapter answers: if your app crashes on
+  a stranger's phone on the other side of the world, HOW WOULD YOU EVER KNOW?
+
+  That is more important than picking a more expressive font.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (the shape - a numbered list of precise fixes)
+1) in the card, the second line is sometimes on multiple lines: red rock road for example. the line height for the description is far too large. set it to 150%. 2) the chips are too dull and easy to miss - improve their contrast; 3) the card has a 1 px stroke that's translucent. set it to 3 px. 4) when i click on vip I want to see the entire card without having to scroll. 5) set the yearly price to $24.99
+
+--- 2 ---
+build it and push to the phone
+
+--- 3 ---
+open a PR into main
+
+--- USE THIS WHEN YOU SEE SOMETHING ODD ---
+i saw something that looked like a crash when <what you were doing>. can you check the logs and tell me what happened?
+
+================================================================================
+ Updating an SDK is now a one-line request. Making the app feel loved is not.
+ That is the work that is left for you.
+================================================================================

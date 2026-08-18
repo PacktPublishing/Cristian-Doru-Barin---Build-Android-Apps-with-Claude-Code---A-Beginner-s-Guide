@@ -1,0 +1,134 @@
+================================================================================
+ CHAPTER 4 - LESSON 10
+ ANALYTICS - SEE CRASHES AND THE NUMBERS THAT MATTER
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  Up to now you have been building blind. This lesson gives you eyes.
+
+  If you can't measure what is happening inside your app, you are guessing.
+  And guessing with your time and your money is a terrible strategy.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1
+
+    Add Firebase Analytics and Crashlytics to the app. We already have a Firebase project from the push notifications, so reuse it. Set up Crashlytics so I can see crashes with the phone model and the screen they happened on. And track the events that actually matter to me - app open, wallpaper set, VIP screen opened, subscription started, ad shown.
+
+    THE MIDDLE SENTENCE SAVES YOU AN ENTIRE LESSON: "We already have a Firebase
+    project from the push notifications, so reuse it." Without it, Claude would
+    have walked you through the whole browser dance again.
+
+    ALWAYS TELL CLAUDE WHAT YOU ALREADY HAVE.
+
+    And the last sentence names EXACTLY five events. Not "track everything" -
+    five events chosen because each one answers a question.
+
+--------------------------------------------------------------------------------
+ CRASHLYTICS FIRST - because that one is urgent
+--------------------------------------------------------------------------------
+
+  When your app crashes on some stranger's phone on the other side of the
+  world, Crashlytics records it and shows it to you in a dashboard: THIS crash
+  happened 40 times, on THESE phone models, on THIS screen.
+
+  AND HERE IS THE LOOP THAT MAKES IT BEAUTIFUL:
+    1. You copy the crash information out of Firebase
+    2. You paste it straight into Claude
+    3. You say: users are hitting this on the wallpaper screen, here's the
+       error, please fix it
+    4. Claude fixes it, you ship an update
+
+  Firebase tells you what's broken, Claude fixes it. That loop is the
+  difference between an app that slowly rots and one that gets more stable
+  every single month.
+
+
+--------------------------------------------------------------------------------
+ THE NUMBERS YOU ACTUALLY CHECK
+--------------------------------------------------------------------------------
+
+  THE MONEY NUMBERS - because that is why we are here:
+    - AdMob revenue: how much your ads made yesterday
+    - Subscriptions: how many people are paying, how many signed up, how many
+      cancelled
+
+  THE PEOPLE NUMBERS:
+    - DAU (daily active users): how many unique people opened your app today
+    - MAU (monthly active users): how many opened it over the last month
+
+    WHY BOTH? Together they tell you about STICKINESS.
+      DAU 100 / MAU 3,000  -> most people use it once and forget it.
+                              That is a leaky bucket.
+      DAU 1,000 / MAU 3,000 -> a big chunk come back almost every day.
+                              That is a sticky, healthy app.
+    That ratio is one of the most honest signals of whether people actually
+    love what you built.
+
+  THE EVENTS FROM YOUR PROMPT, and why each was chosen:
+    "wallpaper set"          -> people are getting real value
+    "VIP screen opened" vs
+    "subscription started"   -> your CONVERSION RATE. This is the number you
+                                will be tuning for the rest of the course.
+
+    PICK EVENTS THAT ANSWER A QUESTION YOU ACTUALLY HAVE. Don't track
+    everything - you will drown in it.
+
+  A FEW MORE WORTH WATCHING:
+    - RETENTION: of the people who installed this week, how many are still here
+      a week later? Brutal, but important. Most apps lose the majority of users
+      in the first few days. This tells you whether your onboarding and your
+      notifications are doing their job.
+    - NEW INSTALLS vs UNINSTALLS: are you growing or shrinking?
+    - SESSION LENGTH: how long people stay each time.
+
+--------------------------------------------------------------------------------
+ SET YOUR EXPECTATIONS
+--------------------------------------------------------------------------------
+
+  Firebase can take a WHILE to show data - sometimes hours for the full
+  reports. Don't panic if the graphs are empty five minutes after you set it
+  up. There is a DEBUG VIEW for checking things immediately, and Claude will
+  usually point you straight at it.
+
+--------------------------------------------------------------------------------
+ YOUR DAILY DASHBOARD - five minutes with your coffee
+--------------------------------------------------------------------------------
+
+  When you are starting, you only need to glance at four things each morning:
+    1. ad revenue
+    2. subscriptions
+    3. daily active users
+    4. did a nasty new crash appear overnight?
+
+  Everything else: once a week, or when digging into a specific problem.
+
+--------------------------------------------------------------------------------
+ THE WARNING TO CLOSE ON
+--------------------------------------------------------------------------------
+
+  DO NOT fall into the trap of staring at these numbers all day, refreshing
+  every ten minutes - especially at the start when they will be tiny and barely
+  move. It will drive you a little crazy.
+
+  Check them once in the morning, note the trend, and go back to actually
+  improving the app.
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (swap the five events for the ones that matter in YOUR app)
+Add Firebase Analytics and Crashlytics to the app. We already have a Firebase project from the push notifications, so reuse it. Set up Crashlytics so I can see crashes with the phone model and the screen they happened on. And track the events that actually matter to me - app open, wallpaper set, VIP screen opened, subscription started, ad shown.
+
+--- THE CRASH-FIXING LOOP - keep this forever ---
+users are hitting this crash on <which screen>. here's the error from Crashlytics:
+<paste the whole thing>
+please find the cause and fix it, then tell me how you verified it
+
+================================================================================
+ Firebase tells you what's broken. Claude fixes it. That loop is the whole game.
+================================================================================

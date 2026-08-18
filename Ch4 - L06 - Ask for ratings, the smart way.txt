@@ -1,0 +1,152 @@
+================================================================================
+ CHAPTER 4 - LESSON 6
+ ASK FOR RATINGS - THE SMART WAY
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  One prompt, no technical instructions at all, and you get a rating system
+  that most paid apps don't have. Ratings cost nothing and can quietly bring
+  you a flood of free users.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:00]  PROMPT 1  - the only one that matters
+
+    Add the official Google in-app review prompt. Trigger it at a happy moment - right after someone successfully sets a wallpaper, and only after they've done that at least three times. Never on first launch and never during onboarding. And before we send anyone to the store, ask quietly inside the app whether they're enjoying it - if they say yes, show the official review popup, if they say no, open a private feedback form instead.
+
+    THERE IS NOT ONE TECHNICAL INSTRUCTION IN THERE. No library, no file, no button. I described A MOMENT and A FEELING and left the "plumbing" to Claude.
+
+    And because he said "at a happy moment" instead of "put the popup in this file", Claude went LOOKING for the happy moment - reading how the app works to find where a wallpaper gets set successfully.
+
+    In essence:
+      "the OFFICIAL Google in-app review prompt"  -> keeps you out of trouble
+      "at a happy moment"                          -> timing beats design
+      "at least three times"                       -> only ask real fans
+      "never on first launch / onboarding"         -> the guardrails
+      "ask quietly inside the app first"           -> the filter (see below)
+
+
+[03:06]  PROMPT 2  - Claude testing on the phone, driven by me
+
+    Yes, I like it
+
+    (and the other branch)
+
+    Tap Not really to open feedback form
+
+
+--------------------------------------------------------------------------------
+ WHY RATINGS ARE WORTH SO MUCH
+--------------------------------------------------------------------------------
+
+  Your star rating is one of the biggest levers in ASO - free traffic from the store.
+
+  An app with 4.7 and a few thousand reviews looks trustworthy; people download
+  without thinking twice. An app with 3.1 and eleven reviews gets scrolled past, even when it is genuinely better.
+
+  It is like walking down a street looking for somewhere to eat. Packed and
+  buzzing? The food must be great. Empty? You keep walking. REVIEWS ARE YOUR
+  "PACKED RESTAURANT" SIGNAL.
+
+  And it is not only humans you are convincing. The store's own algorithm
+  favours apps with high ratings. Better ratings -> higher ranking -> more free
+  downloads -> more money. All from a popup that takes ten minutes to build.
+
+
+--------------------------------------------------------------------------------
+ THE THREE RULES
+--------------------------------------------------------------------------------
+
+  RULE 1 - USE THE OFFICIAL PROMPT.
+    Google and Apple both give you a proper built-in review prompt. A little
+    box appears, the user taps the stars, they never leave your app.
+    WHAT YOU MUST NOT DO is build your own fake rating popup that quietly ships
+    people off to the store page. The platforms don't like it and they can flag
+    you for it.
+
+  RULE 2 - TIMING BEATS EVERYTHING.
+    Shove a "please rate us five stars" popup in someone's face the moment they
+    first open the app and... what exactly are they rating? They have done
+    nothing. They are annoyed. If they rate at all it is a grumpy one star.
+    That is not a rating strategy, that is self-harm.
+
+    Ask at a MOMENT OF SUCCESS. In our app: they just set a wallpaper, it is on
+    their home screen right now, it looks gorgeous. THAT is when "enjoying the
+    app? A quick rating would really help" lands well. Their good mood flows
+    straight into your stars.
+
+    Same for anything: a workout app asks after a workout, never before. A
+    meditation app asks after a session. A game asks after you BEAT a level,
+    not after you lose one.
+
+  RULE 3 - THE PRIVATE FILTER (this is the pro move).
+    Before anyone gets sent off to leave a PUBLIC review, ask them privately
+    inside the app: "are you enjoying it?" Yes or no.
+      YES -> show the official popup, they leave you a lovely five stars.
+      NO  -> open a small feedback form so they tell YOU what is wrong,
+             privately, where it helps you instead of hurting you.
+
+    That is completely fair. You are helping happy people share their joy and
+    giving unhappy people somewhere useful to vent.
+
+  AND: don't ask too early, don't ask too often. Someone who has opened the app
+  five times and set three wallpapers clearly likes it - that is your ideal
+  candidate. That is why "at least three times" is in the prompt. Once they
+  have answered, back off. (The platforms cap how often the official popup can
+  appear anyway, which is genuinely a good thing.)
+
+
+--------------------------------------------------------------------------------
+ THE QUIRK THAT WILL CONFUSE YOU
+--------------------------------------------------------------------------------
+
+  Google's official review popup HAS A QUOTA and deliberately does not show
+  every single time you trigger it - especially on a debug build on your own
+  phone.
+
+  So if you test it and nothing appears, THAT IS NOT NECESSARILY A BUG. Claude
+  will usually warn you about this. Check that your side of the flow fires
+  correctly and trust that it behaves properly on real users' devices.
+
+
+--------------------------------------------------------------------------------
+ THE ONE LINE THAT KEEPS YOU OUT OF TROUBLE
+--------------------------------------------------------------------------------
+
+  NEVER BRIBE PEOPLE FOR STARS. No "rate us five stars to unlock this feature."
+  That is against the rules on both stores and it is exactly the kind of thing
+  that gets an app pulled.
+
+  Ask honestly, ask at the right moment, and the good ratings come on their own.
+
+
+--------------------------------------------------------------------------------
+ WHAT IT LOOKS LIKE ON THE PHONE
+--------------------------------------------------------------------------------
+
+  [~02:38] Set a wallpaper.
+  [~03:00] The app WAITS A BEAT so it doesn't step on the moment, then the
+           quiet question slides up. Two options, no pressure, and a way out.
+           Not desperate, not begging. A polite tap on the shoulder at the one
+           moment you have actually earned it.
+  [03:06]  "Yes, I like it"  -> official review dialog
+  [03:12]  "Not really"      -> private feedback form
+  [06:24]  Claude follows the feedback form through to see where it hands off
+  [09:02]  It also tests the "Rate this app" entry in Settings
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (swap "sets a wallpaper" for YOUR app's moment of success)
+Add the official Google in-app review prompt. Trigger it at a happy moment - right after someone successfully sets a wallpaper, and only after they've done that at least three times. Never on first launch and never during onboarding. And before we send anyone to the store, ask quietly inside the app whether they're enjoying it - if they say yes, show the official review popup, if they say no, open a private feedback form instead.
+
+--- THE GENERIC SHAPE ---
+Add the official Google in-app review prompt. Trigger it at a happy moment - right after <the thing your app is FOR> - and only after they've done that at least three times. Never on first launch and never during onboarding. And before we send anyone to the store, ask quietly inside the app whether they're enjoying it - if yes show the official review popup, if no open a private feedback form instead.
+
+================================================================================
+ Describe the MOMENT and the FEELING. Leave the plumbing to Claude.
+================================================================================

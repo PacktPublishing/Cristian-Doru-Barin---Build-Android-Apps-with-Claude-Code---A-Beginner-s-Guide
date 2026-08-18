@@ -1,0 +1,151 @@
+================================================================================
+ CHAPTER 3 - LESSON 2
+ HOW TO SHOW ADS IN YOUR APP
+================================================================================
+
+BEFORE THIS LESSON
+  Sign up for AdMob on your own. There is nothing technical about it, but you
+  will verify a lot of things. Use a REAL, serious Google account and a real
+  phone number. You only ever get ONE AdMob account, so take it seriously.
+  At the end you set up a payment profile - a one-time chore, power through it.
+
+WHAT HAPPENS IN THIS LESSON
+  One prompt puts a real AdMob banner in the app. That is it. The technical
+  part is easy - the hard part is deciding where ads go and how many, and that
+  is what the rest of this chapter is about.
+
+  New session, bypass permissions already set, same model and effort level.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:48]  PROMPT 1  - the whole lesson
+
+    i want to show ads from admob in my wallpaper app. add a banner at the top of the app and test it on my phone that's connected to this pc
+
+    Three things: WHERE the ads come from (admob), WHAT to add (a banner at the
+    top), and HOW to prove it (test it on my connected phone).
+
+    That last clause matters. Without it Claude might just build and tell you
+    it works. With it, Claude installs, launches, screenshots, and checks.
+
+
+[05:36]  PROMPT 2  - taking Claude's advice
+
+    add the consent flow (UMP SDK)
+
+    Claude raised this at the end - see below. We come back to it properly in
+    chapter 6.
+
+
+--------------------------------------------------------------------------------
+ THE THING CLAUDE DID THAT PROTECTS YOUR ACCOUNT
+--------------------------------------------------------------------------------
+
+  It used TEST ad IDs without being asked. Its own explanation at [05:32]:
+
+    "One thing you need to know before this earns money: I wired it to Google's
+     test ad IDs, not real ones. This is deliberate - requesting or tapping
+     your own live ads from your own phone counts as invalid traffic, and it's
+     the single most common way people get their AdMob account suspended. So a
+     debug build should never carry real IDs."
+
+  You did not ask for that. It saved your account.
+
+  NEVER CLICK YOUR OWN LIVE ADS. Tell your friends and family the same thing -
+  people think they are helping you and they are actually getting you banned.
+
+  When you are ready to go live, you just tell Claude to swap the test IDs for
+  real ones.
+
+
+--------------------------------------------------------------------------------
+ THE MOST IMPORTANT HABIT IN THIS WHOLE CHAPTER
+--------------------------------------------------------------------------------
+
+  ALWAYS ASK CLAUDE IF THE APP IS READY TO GO LIVE.
+
+  In most cases it will do a thorough check and tell you what is not right.
+  In this lesson it flagged, unprompted at [05:34]:
+    - you'll need real ad IDs before you can earn anything
+    - "since you're EU-based, serving personalized ads there requires a
+      [consent flow]"
+    - nothing had been committed yet
+
+  Useful prompt to keep:
+      is this app ready to go live? check everything and tell me what's missing
+
+
+--------------------------------------------------------------------------------
+ WHAT CLAUDE VERIFIES ON THE PHONE (watch 04:50 - 05:32)
+--------------------------------------------------------------------------------
+
+  1. App launches without a crash
+  2. Screenshot: "This is a 320x50 test ad" rendering at the top, under the
+     status bar, gallery intact below
+  3. Opens a wallpaper -> confirms the ad is REMOVED so the preview is
+     full-bleed with no ad over the photo
+  4. Backs out -> confirms the banner returns
+
+  It even caught its own tooling problem on the way:
+    [05:06] "PowerShell's > mangled the binary. Let me pull it properly."
+
+  It also checked a folder to make sure the banner wasn't accidentally showing
+  where it shouldn't. Proactive. Nobody asked.
+
+
+--------------------------------------------------------------------------------
+ THE REAL QUESTION THIS LESSON LEAVES YOU WITH
+--------------------------------------------------------------------------------
+
+  You now have a banner. Will it make serious money? Almost certainly not.
+  People have been trained to ignore banners - they are the lowest-earning format by far.
+
+  What matters now is EXPERIENCE, not code:
+    - banner at the top or at the bottom?
+    - a second one inside the wallpaper preview?
+    - other ad formats entirely?
+
+  The banner being sticky at the top is good. But it sits next to the title and
+  subtitle, eating space that could be showing wallpapers. That is a real
+  trade-off and we deal with it in lesson 7.
+
+  Too many ads = bad experience, bad ratings, dead app.
+  Too few ads = no money, no motivation, dead app.
+  That is the actual job.
+
+
+--------------------------------------------------------------------------------
+ A NOTE ON UPDATES AND SDKs
+--------------------------------------------------------------------------------
+
+  This build takes a while and you will see Claude fixing bits of code that are
+  not compatible with the AdMob SDK. That is normal - think of it like a phone
+  OS update. Something new comes along, you upgrade, sometimes it breaks
+  something, another update fixes it.
+
+  You will have many of these moving parts: ratings, ads, crash reporting,
+  analytics. They all need maintaining. Your app will not stop working if you
+  don't update - but Google does not like a neglected app, and how often you
+  update is one of the key factors for getting free organic traffic.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+i want to show ads from admob in my wallpaper app. add a banner at the top of the app and test it on my phone that's connected to this pc
+
+--- 2 ---
+add the consent flow (UMP SDK)
+
+--- KEEP THIS ONE FOREVER ---
+is this app ready to go live? check everything and tell me what's missing
+
+================================================================================
+ Spelling note from the lesson: "ad" has one d. It is short for advertisement.
+ "Add" with two d's means to bring something to the table.
+================================================================================

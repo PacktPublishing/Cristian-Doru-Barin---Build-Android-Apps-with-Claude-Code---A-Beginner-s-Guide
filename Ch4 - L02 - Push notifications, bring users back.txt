@@ -1,0 +1,102 @@
+================================================================================
+ CHAPTER 4 - LESSON 2
+ PUSH NOTIFICATIONS - BRING USERS BACK
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  One prompt builds the FREE kind of notification: local, scheduled reminders
+  that live on the phone. No server, no credit card, works forever.
+
+  There is a second kind - the paid "send a message to everyone right now"
+  push - and that comes in lessons 4 and 5, once you actually have something to
+  announce. For a small app just starting out, the free version is all you need.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1  - the whole feature
+
+    Add local scheduled notifications. Send a friendly reminder every day at 6pm saying their daily wallpaper is ready, and a weekly one on Saturday morning about new wallpapers. Ask the user for notification permission politely, not on the very first screen, but after they've used the app a little.
+
+    NOTICE WHAT IS NOT IN THIS PROMPT: no library, no scheduler, no file names, no technical instruction of any kind.
+
+    I described WHAT I want and HOW IT SHOULD FEEL for the person using the app. 
+
+--------------------------------------------------------------------------------
+ THE ONE DECISION THAT MATTERS, AND IT IS NOT TECHNICAL
+--------------------------------------------------------------------------------
+
+  WHEN you ask for notification permission.
+
+  The permission pop-up is a ONE-SHOT thing. It is like asking someone out.
+  They say "no" once and you may never get another chance. So you don't beg on
+  the very first screen, before you have earned an ounce of trust.
+
+  DELIVER VALUE FIRST. THEN ASK.
+
+  In the app this means: after the person has browsed a few wallpapers - not
+  before. Claude built the gate so the sheet only appears on the THIRD launch,
+  and verified it: "Launch 1: gallery, no sheet. The gate holds. Now launches
+  2 and 3 - the sheet should appear only on the third."
+
+  THE WORDING THAT CAME OUT (see it around 04:46 on the phone):
+    "A fresh wallpaper, every day. We'll nudge you at 6pm when the day's
+     wallpaper is ready, and once on Saturday morning if new ones have landed.
+     That's all - and you can turn them off whenever you like."
+    Two buttons: "Sounds good" and "Not now."
+
+  That timing plus that friendly wording is what turns a "no" into a "yes".
+  That IS your opt-in rate.
+
+--------------------------------------------------------------------------------
+ WHAT CLAUDE DID THAT YOU DIDN'T ASK FOR
+--------------------------------------------------------------------------------
+
+  - It read the whole app first - existing screens, how the paywall behaves -
+    so the new part fits in. That happens every time you start a new session,
+    and it is fine.
+
+  - It DREW a notification icon (a little crescent moon) and then wanted to
+    actually LOOK at it before trusting it. The preview window only accepts
+    certain addresses so it got blocked - those are the orange "localhost only"
+    warnings you see around 05:40 in the raw recording.
+
+  - Then watch what a good partner does at a wall: it doesn't give up and it
+    doesn't just say "done" and hope. It turned the icon into a plain image and
+    inspected that instead.
+
+  That instinct - to CHECK its own work instead of assuming it - is the whole
+  reason these newer models are worth the money.
+
+  - It also laid out a plan before writing anything: "I have everything I need.
+    Here's my plan before I start writing."
+
+--------------------------------------------------------------------------------
+ WHY THIS FEATURE IS WORTH MORE THAN IT LOOKS
+--------------------------------------------------------------------------------
+
+  Watch the loop close on the phone: the notification opens the app, and the
+  app shows an ad. It is a test ad here - in the real world that is money.
+
+  A notification is not a friendly hello. IT IS A DOOR. Every time it brings
+  someone back, they see your ads, they might tap the VIP offer, they use the
+  thing you built.
+
+  BRINGING PEOPLE BACK IS THE BUSINESS.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (adjust the times and wording to your app)
+Add local scheduled notifications. Send a friendly reminder every day at 6pm saying their daily wallpaper is ready, and a weekly one on Saturday morning about new wallpapers. Ask the user for notification permission politely, not on the very first screen, but after they've used the app a little.
+
+--- THE GENERIC SHAPE ---
+Add local scheduled notifications. Send <what> at <when>. Ask the user for notification permission politely, not on the very first screen, but after they've used the app a little.
+
+================================================================================
+ Save your progress before the next lesson.
+================================================================================

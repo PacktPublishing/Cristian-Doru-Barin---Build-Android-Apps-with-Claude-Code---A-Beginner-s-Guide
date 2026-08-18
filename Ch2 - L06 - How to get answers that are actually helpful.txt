@@ -1,0 +1,130 @@
+================================================================================
+ CHAPTER 2 - LESSON 6
+ HOW TO GET ANSWERS THAT ARE ACTUALLY HELPFUL
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  You learn the single habit that keeps your coding sessions clean: ask your
+  questions somewhere ELSE.
+
+  THIS LESSON DOES NOT HAPPEN IN THE CODE TAB.
+
+--------------------------------------------------------------------------------
+ WHERE TO ASK - the side chat
+--------------------------------------------------------------------------------
+
+  [01:00]  Click "Home" (not Code) -> "+ New chat"
+
+  This is regular Claude, the part that behaves like ChatGPT in your browser.
+  You will be in the coding tab 99% of the time, but every time you feel too
+  confused to continue, come here instead.
+
+  A side chat needs NO folder. Just pick a model and effort level.
+  For basic questions you can use a much cheaper model and keep your good fuel
+  for the heavy lifting. I use the same one here.
+
+  WHY BOTHER SWITCHING TABS?
+  It is the same intelligence and it still costs tokens. But it does not
+  POLLUTE the coding session. A clean, small coding conversation means Claude
+  has less to remember and performs better. Every basic question you ask inside
+  the coding session is context Claude has to carry for the rest of the day.
+
+  Your previous chats are listed underneath if you want to follow up later.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[01:18]  PROMPT 1  - staying curious
+
+    I am making an android app. what's the difference between apk and aab?
+
+    Note the first sentence. "I am making an android app" gives Claude the
+    context to answer for YOUR situation, not in the abstract. One extra clause,
+    much better answer.
+
+    If the answer doesn't land, just say "I still don't get it" and it will
+    come at it from another angle.
+
+
+[02:12]  PROMPT 2  - the decision question
+
+    my app is a wallpaper app and it's going to have a lot of photos that users will be able to download. where should I host these images? cloudflare or firebase? pros and cons
+
+    FOUR THINGS IN ONE SENTENCE:
+      1. what the app is             - a wallpaper app
+      2. what makes it special       - lots of photos, users download them
+      3. the actual question         - where should I host these images
+      4. the format you want back    - pros and cons
+
+    Naming two candidates ("cloudflare or firebase") gets you a real comparison
+    instead of a lecture.
+
+
+[03:30]  PROMPT 3  - the one most people never ask
+
+    are there any other even better options out there for my case?
+
+    You named two options. Claude might know better ones. ASK. It costs one
+    message and it can change your architecture.
+
+
+--------------------------------------------------------------------------------
+ THE ANSWER THAT CHANGED THE PLAN
+--------------------------------------------------------------------------------
+
+  Claude searched the web and came back with a clear winner - and it was NOT
+  what we had just spent a whole lesson building.
+
+  CLOUDFLARE R2: the clear winner.
+    The deciding word is EGRESS - the cost of data leaving the server. R2 has
+    free egress. For a download-heavy app that is the whole ballgame.
+
+  FIREBASE STORAGE:
+    Pros: easy Android integration, built-in security rules, Auth tie-in,
+          simple for beginners, generous 5 GB free tier.
+    Cons: "egress fees scale directly with your traffic - the exact wrong
+          pricing model for a download-heavy app"; storage costs more; new
+          projects require the Blaze (pay-as-you-go) plan.
+
+  When asked for other options (prompt 3), Claude added:
+
+    BUNNY.NET - "arguably the best fit for a wallpaper app". Built-in image
+      processing: you store one full-res wallpaper and Bunny Optimizer
+      generates thumbnails on the fly. EU-based, GDPR-native.
+      Downside: not zero-egress, $1/month minimum, and Bunny Optimizer is
+      $9.50/month per zone. That is why we do NOT use it in this course - it
+      costs money.
+
+  
+    AVOID: WASABI. Cheap headline price, wrong model - it enforces a 1:1
+      monthly egress-to-storage ratio, a 90-day minimum storage duration and
+      a 1 TB minimum billing.
+
+  Claude even flagged the limit of its own recommendation:
+    "One caveat to verify against your own numbers: if your app is very
+     high-request (hundreds of millions of reads/month), R2's Class B
+     operation fees start to matter."
+
+  If you are not technical, just read the bottom line. The verdict was
+  Cloudflare R2, and it is completely free.
+
+
+--------------------------------------------------------------------------------
+ THE POINT OF THIS LESSON
+--------------------------------------------------------------------------------
+
+  We had already implemented Firebase. A three-message side chat told us there
+  was a better answer - and we are going to rip Firebase out in the next
+  lesson.
+
+  That is not a mistake, that is the process. Being able to PIVOT when you have
+  clear evidence of a better way is a skill. Use the side chat whenever you are
+  unsure about anything in this course.
+
+
+================================================================================
+ Practical takeaway from this lesson: AAB is better than APK because the user
+ gets the app at a smaller size, built for his specific phone.
+================================================================================

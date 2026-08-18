@@ -1,0 +1,154 @@
+================================================================================
+ CHAPTER 6 - LESSON 2
+ PAYWALL DESIGN AND PRICING PSYCHOLOGY
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  The paywall is the single place in your app where revenue is made or lost.
+  Tiny changes to it swing your numbers enormously. Same app, same users, same
+  traffic - a better paywall can genuinely double what you earn.
+
+  That is why the pros obsess over this one screen, and why ours gets a proper rebuild.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1  - four pieces of pricing psychology in one prompt
+
+    Redesign the VIP paywall. Offer two plans, weekly and annual, and show the annual one as the hero with a 'best value' badge and the price broken down per week so the saving is obvious. Add a three-day free trial on the annual plan, with a gentle reminder before it ends. Add a small 'maybe later' so people can always get out. And show the paywall at a high point - right after someone sets a wallpaper - not the second they open the app.
+
+    Each clause is a lever. They are broken down below.
+
+
+[03:22]  PROMPT 2  - checking that nothing was silently lost
+
+    3 why are they no longer read? I still want to be able to adjust pricing from firebase
+
+    Claude reported that two Remote Config keys were no longer being read.
+    Instead of shrugging, I asked. TURN OUT NOTHING WAS BROKEN - the keys just described plans that no longer exist:
+
+      "Nothing was taken away - remote pricing control is intact, and slightly
+       wider than before. The two keys are dead only because the things they
+       priced no longer appear anywhere... Six knobs instead of five. I kept
+       the key names literal-for-literal with what's on screen precisely
+       because the console is the other end of the contract - a key called
+       vip_monthly_price that silently drives a weekly card is the kind of
+       thing that costs someone an afternoon."
+
+    IF A REPORT MENTIONS SOMETHING YOU DON'T UNDERSTAND, ASK. It costs one cheap message.
+
+--------------------------------------------------------------------------------
+ THE FOUR LEVERS, ONE AT A TIME
+--------------------------------------------------------------------------------
+
+  1. THE FREE TRIAL - one of the most powerful tools you have.
+     Instead of asking a stranger to pay upfront for something they have never
+     experienced, you let them TASTE it. "Try VIP free for three days." They
+     get the animated wallpapers, the exclusive collection, no ads. They FEEL
+     how nice it is, and then the subscription begins.
+
+     People are far more likely to pay for something they are already enjoying
+     and would MISS than for a promise on a screen.
+
+     AND NOTICE "with a gentle reminder before it ends". That one detail is the
+     difference between a trial that feels FAIR and a trial that feels like a
+     TRAP. Traps produce refunds, cancellations and one-star reviews.
+
+  2. ANCHORING.
+     Put the annual plan right next to the weekly one and make the saving
+     obvious: "just 48 cents a week, billed annually" against "$2.99 per week".
+     The weekly price makes the annual look like a steal.
+
+     THE FIRST NUMBER YOUR BRAIN SEES SETS THE FRAME FOR EVERYTHING AFTER IT.
+     Show the annual as the hero, highlight it, slap a "best value" badge on
+     it, and a lot of people take it. Which is great for you, because annual
+     subscribers stick around and churn far less.
+
+     Nothing has changed about the value of the product. Only the frame around
+     it.
+
+  3. INTRO OFFERS AND WIN-BACK OFFERS.
+     An INTRO OFFER is a discount on the first period - "50% off your first
+     month" - to lower the barrier of that first yes.
+     A WIN-BACK OFFER catches someone at the door when they go to cancel:
+     "wait, here's 50% off to stay."
+     Both recover money you would otherwise leave on the table. Both can be
+     added later once the basics are solid.
+
+  4. WHEN YOU SHOW IT - maybe the biggest lever of all, and it isn't design.
+     A paywall shoved in someone's face the second they open the app, before
+     they have felt an ounce of value, gets dismissed on reflex.
+     A paywall shown right after the AHA MOMENT - right after they have set a
+     gorgeous wallpaper and are feeling good - converts far better.
+
+     THAT IS THE EXACT SAME PRINCIPLE AS THE RATINGS LESSON. Same moment,
+     different ask. TIMING BEATS DESIGN.
+
+
+--------------------------------------------------------------------------------
+ "MAYBE LATER" DOES LEGAL WORK, NOT JUST DESIGN WORK
+--------------------------------------------------------------------------------
+
+  Always leave a way out. Not only because trapping people gets you uninstalled
+  - Google and Apple can REJECT OR SUSPEND an app for a paywall you can't
+  escape.
+
+  That small grey text is protecting your account.
+
+  [02:26] Watch Claude test it: "Tap Maybe later and confirm the sheet dismisses."
+
+--------------------------------------------------------------------------------
+ WHERE TWO LESSONS COME TOGETHER [~08:00 in the raw session]
+--------------------------------------------------------------------------------
+
+  The prices and the trial length are NOT frozen in the code - they are Remote
+  Config values (chapter 4, lesson 11).
+
+  Which means every experiment below is a change on a dashboard, not a new
+  release. THAT is the compounding advantage of building things in the right
+  order.
+
+  WHAT TO TEST, once you have real traffic:
+    - a three-day trial against a seven-day trial
+    - $2.99 against $3.99
+    - the paywall on onboarding screen three versus after the first wallpaper
+
+  Let real user behaviour pick the winner, keep it, move to the next question.
+  Bit by bit you tune this one screen into a quiet money machine.
+
+  ALSO IN THIS LESSON: Claude adds a "Go VIP" row with a gold crown into
+  Settings, so there is a second, calm way into the paywall that doesn't
+  interrupt anyone.
+
+--------------------------------------------------------------------------------
+ THE WARNING - remember MKBHD's Panels
+--------------------------------------------------------------------------------
+
+  DON'T GET GREEDY. Squeezing too hard, pricing too high, ramming the paywall
+  in people's faces every five seconds - that backfires. Angry reviews and mass
+  cancellations.
+
+  Marques Brownlee launched Panels, a premium subscription wallpaper app, at
+  $50 a year or $12 a month. He lowered the price, he showed fewer ads, and
+  after about a year it shut down anyway. The price point felt way too high and
+  the backlash was massive.
+
+  THE BEST PAYWALLS FEEL FAIR. Good value, reasonable price, right moment.
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (swap in your plans and your moment of success)
+Redesign the VIP paywall. Offer two plans, weekly and annual, and show the annual one as the hero with a 'best value' badge and the price broken down per week so the saving is obvious. Add a three-day free trial on the annual plan, with a gentle reminder before it ends. Add a small 'maybe later' so people can always get out. And show the paywall at a high point - right after someone sets a wallpaper - not the second they open the app.
+
+--- WHEN A REPORT MENTIONS SOMETHING YOU DON'T UNDERSTAND ---
+<point number> why is that? I still want to be able to <the thing you care about>
+
+--- LATER, WHEN YOU HAVE TRAFFIC ---
+set up an A/B test through Remote Config: half the users see a 3-day trial, half see 7 days. tell me what to look at in the console to pick a winner.
+
+================================================================================
+ Same app, same users, same traffic. A better paywall can double what you earn.
+================================================================================

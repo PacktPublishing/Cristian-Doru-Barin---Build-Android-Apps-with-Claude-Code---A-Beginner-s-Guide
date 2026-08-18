@@ -1,0 +1,139 @@
+================================================================================
+ CHAPTER 2 - LESSON 1
+ START BUILDING THE APP
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  One prompt. That is the entire lesson. Everything else is set-up, and then
+  25 minutes of Claude fighting with a Windows machine while you watch.
+
+  This is on purpose. I left every failure in. Your first app will be the
+  worst one you ever do. The second app is a breeze compared to this.
+
+  DO NOT start the project yet. Watch this lesson AND the next one first.
+
+
+--------------------------------------------------------------------------------
+ SET-UP BEFORE THE PROMPT
+--------------------------------------------------------------------------------
+
+  [00:38]  Make the folder structure:  C:\apps\wallpaper app - android
+           (a top-level "apps" folder, then one folder per project)
+
+  [01:02]  Select folder -> "Trust this workspace?" -> Trust Workspace
+
+  [01:12]  Permission mode -> Bypass all permissions
+
+  [01:30]  You can use Sonnet 5 (if you'll stay on the $20 plan) or Opus 5 (for the first sessions)"
+
+           WHY NOT THE VERY BEST MODEL: Fable 5 is a Rolls Royce and it is overkill
+           here. The coding is 30-40% of this business at most. Getting organic
+           traffic, monetizing well, checking the right analytics and getting
+           repeat users are the real priorities.
+
+  [01:34]  Effort level -> Extra
+
+  [02:34]  Go to unsplash.com and download TWO portrait images.
+           Use the search bar THEN the filters - that gives the best results.
+           Set your browser to download to the Desktop so files are easy to find.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[03:12]  PROMPT 1  - the only prompt in this lesson
+
+    build a native android wallpaper app. I'm attaching the two images i want you to use. test it on a virtual device
+
+    HOW TO SEND IT:
+      1. Paste/type the text
+      2. DO NOT press Enter yet
+      3. Drag and drop the two images from your Desktop into the chat
+      4. Now press Enter
+
+    Note "native" - that word matters. And note that I did not specify a
+    single technical detail: no framework, no library, no file structure.
+
+
+--------------------------------------------------------------------------------
+ THE TEACHING MOMENT - one tiny decision, one huge consequence
+--------------------------------------------------------------------------------
+
+[03:36]  Claude starts hunting for where your attached images landed on disk.
+
+[03:50]  "No image files in the Claude directories. The attachments render for
+          me but may be stored as extensionless blobs."
+
+[04:02]  "The blob isn't a raw image (magic FF 11 02 CB), so your attachments
+          aren't recoverable as files - the desktop app doesn't write them
+          to disk."
+
+[05:26]  AND HERE IS THE PROBLEM:
+          "...I'll render faithful stand-ins that match each photo"
+
+          Claude decided, on its own, without asking, to GENERATE two images
+          instead of using yours. That is a change of goal. You said Spain, it
+          booked Norway. And generating images costs you usage.
+
+          THIS IS THE FLIP SIDE OF BYPASS PERMISSIONS. It didn't ask, it
+          decided. Overall still worth it, but know the trade.
+
+  HOW TO AVOID IT: put the images inside the project folder yourself BEFORE you
+  prompt, and say so. Something like:
+      the images are in C:\apps\wallpaper app - android\images - use those exact files
+
+  But the real lesson is bigger than images: one trivial decision (not copying
+  two files into a folder) cascaded into a changed goal, a whole extra task,
+  and wasted fuel. You would never have predicted it.
+
+
+--------------------------------------------------------------------------------
+VIRTUAL DEVICE (EMULATOR) FAILED 
+--------------------------------------------------------------------------------
+
+  I spent 40 real minutes trying to make the emulator work and gave up. I
+  connected a real Android phone over USB instead and mirrored the screen.
+
+  ON YOUR END IT MIGHT JUST WORK. If it doesn't, don't fight it - plug in a
+  phone. See this video about enabling developer mode: https://youtu.be/d3FlUmOIbnw?si=tayQ4s0Ov5gFsKm6&t=10
+  This setting is needed for Claude to be able to "talk" to your Android phone.
+
+
+--------------------------------------------------------------------------------
+ WHAT CLAUDE ASKS YOU FOR (09:14) - not blocking, but do it
+--------------------------------------------------------------------------------
+
+  "I could see your two photos but couldn't extract their original files...
+   the app currently ships with faithful stand-ins I rendered to match them.
+   To use the real photos, drop the two files anywhere and tell me - swapping
+   them in is a 30-second rebuild."
+
+  You handle this at the start of the next lesson.
+
+
+--------------------------------------------------------------------------------
+ THINGS TO INTERNALISE HERE
+--------------------------------------------------------------------------------
+
+  - You cannot interrupt usefully. Typing while Claude works just queues the
+    message; by the time it is read it is irrelevant. Stopping it mid-flow is worse.
+  - You will not understand most of what scrolls past. That is fine. There is
+    nothing you can contribute to a jar-extraction bug :).
+  - 25 minutes for "hello world" is not a mistake. First-time set-up is the
+    worst part of this entire course. It only happens once.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+build a native android wallpaper app. I'm attaching the two images i want you to use. test it on a virtual device
+
+--- OPTIONAL SAFEGUARD (recommended - saves you the stand-in problem) ---
+build a native android wallpaper app. the two images i want to use are in C:\apps\wallpaper app - android\images - use those exact files, do not generate replacements. test it on a virtual device
+
+================================================================================
+ Don't start building yet. Watch lesson 2 first, then come back and work along.
+================================================================================

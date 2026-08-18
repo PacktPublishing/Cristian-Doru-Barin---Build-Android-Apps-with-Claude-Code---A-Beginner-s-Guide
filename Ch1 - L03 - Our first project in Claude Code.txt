@@ -1,0 +1,126 @@
+================================================================================
+ CHAPTER 1 - LESSON 3
+ OUR FIRST PROJECT IN CLAUDE CODE
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  We build a one-page website for a family vet clinic from nothing, so you
+  can watch the whole Claude Code loop before you install anything yourself.
+  Only 2 prompts in the entire lesson. Everything else is set-up and watching.
+
+  Watch it once. Then install everything (lesson 6) and come back and rebuild
+  it yourself with the prompts below.
+
+
+--------------------------------------------------------------------------------
+ SET-UP, STEP BY STEP (before you can type anything)
+--------------------------------------------------------------------------------
+
+  [01:08]  Click "Select folder" -> create a brand new EMPTY folder.
+           I name it: first-website
+           (Name it descriptively. You will have many of these later.)
+
+  [01:30]  "Trust this workspace?" popup -> click Trust Workspace
+
+  [01:52]  Pick the model. For this course, use Opus 5 (better) or Sonnet 5 (cheaper)
+
+  [02:52]  On-screen caption: "Fast Mode is NOT recommended for this course"
+
+  [03:08]  Effort level -> Extra  
+
+  [03:36]  Permission dropdown -> Bypass permissions
+          
+  [03:56]  Claude sends you to Settings. Scroll down and turn ON:
+             - Allow bypass permissions mode
+             - Enable remote control by default (if you want to use Claude on your phone to see the progress)
+
+  [05:04]  IMPORTANT: the Settings screen takes you out of Code mode.
+           Click "Code" again (top left side) before you paste anything.
+
+  CHECKLIST BEFORE PROMPTING:  1. folder  2. model + effort  3. bypass permissions
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[05:16]  PROMPT 1  (pasted from a Notepad file, then Enter)
+
+    Create a landing page of a family vet clinic based on a blue and white
+    color scheme. Use a professional, elegant style. Showcase services and
+    prices. Include a map with this address: Strada Maria Rosetti 26A,
+    Bucuresti 020487
+
+    Add a sticky bar at the bottom with this phone number: 0720.123.123 and a
+    message that says "call to make an appointment". Include a form in the hero
+    area that will help users make an appointment: fields should be name, phone,
+    email, message, and a 'send' button.
+
+    The main menu should scroll you down to that specific section. Add a top bar
+    with social media profiles, phone number, and address. Use any images dd a
+    testimonial section and use pictures of people
+
+    Create a text based logo.
+
+
+[08:50]  PROMPT 2  (typed directly into the box)
+
+    change the prices to USD and let's use a red and white color scheme
+
+--------------------------------------------------------------------------------
+ WHAT CLAUDE DECIDES ON ITS OWN (no question asked - watch for this)
+--------------------------------------------------------------------------------
+
+  [06:06]  Windows Firewall popup: "Do you want to allow public and private
+           networks to access this app?" (Python)
+           -> I allow it. Claude needs it to start the preview server.
+
+  [07:54]  The Google Map area comes back BLANK. Claude notices by itself.
+
+  [08:02]  Claude diagnoses it: Google's embed endpoint sends X-Frame-Options
+           which blocks it. It tries a second Google endpoint.
+
+  [08:16]  Both Google endpoints fail. Claude switches to OpenStreetMap,
+           geocodes the address itself and re-embeds the map.
+           It never stopped to ask. This is what "bypass permissions" gets you.
+
+  [08:30]  Claude then tests the appointment form: empty-field errors,
+           invalid-email flagging, valid submit -> success message + form reset.
+           You did not ask for any of that testing.
+
+  [10:12]  Screenshots start timing out. Claude checks the console logs and
+           verifies the theme via computed styles instead, then restarts the
+           preview to get a clean screenshot. It works around its own tools.
+
+  [10:46]  Claude tells you what it did NOT do literally:
+           "I didn't do a literal RON->USD conversion (that yields odd numbers)
+           - I mapped them to clean, realistic US vet-clinic prices."
+           Read these notes. This is where you catch assumptions you dislike.
+
+
+--------------------------------------------------------------------------------
+ TWO THINGS CLAUDE FLAGS AT THE END (worth reading in full at 08:34)
+--------------------------------------------------------------------------------
+
+  1. The map is OpenStreetMap, not Google Maps. Google blocks key-less iframe
+     embedding. The "Get directions" button still links out to Google Maps.
+
+  2. The form is SIMULATED - it validates and shows a success message but
+     doesn't send anywhere. The README explains how to connect it. Claude offers to hook it up.
+
+  Lesson: "it works" in the preview does not mean "it works for real users."
+
+
+--------------------------------------------------------------------------------
+ NUMBERS TO WATCH ON SCREEN
+--------------------------------------------------------------------------------
+
+  Context window   ~7% after the first build
+  5-hour limit     ~9% used for this whole website
+  Build time       ~3 min to first files, ~9 min to a finished, tested page
+
+
+================================================================================
+ Remember: AI is non-deterministic. Same prompt, different result. Your clinic
+ will not be called BluePaw and your map may work first try. That is normal.
+================================================================================

@@ -1,0 +1,208 @@
+================================================================================
+ CHAPTER 2 - LESSON 5
+ MOVING FROM LOCAL TO A SERVER - THE EASY WAY
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  The wallpapers stop living inside the app and start living on a server, so
+  the download stays tiny no matter how big your catalogue gets.
+
+  START A NEW SESSION FOR THIS. 
+--------------------------------------------------------------------------------
+ WHY A NEW SESSION - the whisky analogy
+--------------------------------------------------------------------------------
+
+  Could you just continue in the old chat? Sure. The problem is that the degradation is INVISIBLE.
+
+  Imagine you can drink 20 glasses of whisky. After the second, or the tenth,
+  or the fourteenth, part of the whisky quietly gets replaced with water - at
+  an increasing rate - until over half the glass is water. By the time you
+  notice, you have paid full price for water.
+
+  Same here. The model gives no signal that it is misfiring. Maybe it won't
+  suggest WebP. Maybe it won't make the repo private by default. You cannot
+  spot it, so you manage it by habit: NEW SESSION PER TASK.
+
+  HOW TO START ONE PROPERLY:
+    1. Copy the handoff prompt Claude wrote (there is a copy icon - do not
+       select it by hand)
+    2. Click "New session"
+    3. Check the SAME folder is selected
+    4. Check the model and effort level
+       (a new session is the RIGHT moment to move UP to a better model -
+        changing models mid-chat is very much not recommended)
+    5. Paste
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[01:26]  PROMPT 1  - paste the handoff prompt Claude wrote in lesson 4
+
+    (the full "Implement on-demand wallpaper delivery..." prompt - see the
+     lesson 4 file for the complete text)
+
+    The new session reads the code and the design doc the old session left
+    behind, and picks up as if nothing happened. That is why the handoff
+    prompt was worth asking for.
+
+
+[03:30]  PROMPT 2  - choosing where the images live
+
+    I'd like to use Firebase to host my images. Can you make that work?
+
+    NOTE THE TENTATIVE LANGUAGE. "I'd like to" and "can you make that work?"
+    rather than "use Firebase". I am signaling I am open to being talked
+    out of it. Say it like an order and Claude will just obey.
+
+    (Claude had proposed GitHub Pages. I didn't want that - and you'll see
+     in lesson 6 and 7 why Firebase wasn't the best answer either.)
+
+
+[05:02]  PROMPT 3
+
+    I've logged in. continue
+
+
+[05:36]  PROMPT 4  - the "don't guess, ask" prompt
+
+    should I run it in command prompt or powershell?
+
+    Claude gave a command to run. I wasn't sure which terminal. Instead of
+    picking one and hoping, I asked. Claude said either works. (incorrect)
+
+
+[05:58]  PROMPT 5  - handing an error straight back
+
+    I got an error: npx : File C:\Program Files\nodejs\npx.ps1 cannot be loaded because running scripts is disabled on this system
+
+    THIS IS THE MOST REUSABLE MOVE IN THE COURSE. Something failed? Copy the
+    error, paste it into Claude, done. Do not Google it. Do not panic.
+
+    Claude then told me to use Command Prompt instead of PowerShell.
+
+
+[10:12]  PROMPT 6
+
+    commit this on a branch
+
+
+--------------------------------------------------------------------------------
+ DECISION POINTS
+--------------------------------------------------------------------------------
+
+[~04:20]  Q: Firebase Hosting or Cloud Storage?
+          Claude RECOMMENDS one of them.
+          I PICK: Firebase Hosting
+
+          Claude: "Firebase Hosting it is - that's the clean CDN path and
+          matches the app's base-URL design perfectly."
+          NOTE: Claude recommending something is a strong signal, but it is
+          NOT always right. See lesson 6.
+
+[04:44]  Q: how do we actually deploy? Claude is explicit about its own limit:
+          "I can't run firebase login here (it's an interactive browser flow
+           tied to your account), so I can't create the project or deploy on
+           your behalf."
+
+          OPTION A - you deploy (3 commands):
+              npx --yes firebase-tools login
+              # pick/create your project
+              npx --yes firebase-tools deploy --only hosting
+
+          OPTION B - you log in, Claude does the rest:
+              run just  npx --yes firebase-tools login  in your terminal
+              (stores the credential on this machine), then Claude sets
+              .firebaserc + CATALOG_BASE_URL, deploys, rebuilds, installs and
+              screenshots the grid loading live from Firebase.
+
+          I PICK: B - far more comfortable, and it keeps Claude driving.
+
+
+--------------------------------------------------------------------------------
+ THE SAFETY WALL YOU WILL HIT (and it is not a bug)
+--------------------------------------------------------------------------------
+
+  Claude CANNOT and WILL NOT:
+    - accept terms and conditions on your behalf
+    - solve captchas
+    - create accounts
+    - complete an interactive browser login tied to your identity
+
+  It is perfectly capable. It refuses on purpose. So you will always do these
+  bits by hand:
+    [06:52]  "Make sure you trust Firebase CLI"        -> you click
+    [06:54]  "Yes, I just ran this command"            -> you click
+    [07:00]  "Yes, this is my session ID"              -> you click
+    [08:06]  "I accept the Firebase terms"             -> you tick
+    [08:28]  "I accept the Google Analytics terms"     -> you tick
+
+  Whenever you feel stuck or overwhelmed here, take a break and come back.
+
+--------------------------------------------------------------------------------
+ A NAMING GOTCHA WORTH AVOIDING
+--------------------------------------------------------------------------------
+
+  [07:28]  Claude asks: "What project id should I create for hosting?
+           (It's permanent and public, and becomes your image URL.)"
+           I answer: cristian-wallpapers
+
+  [08:10]  But Firebase gives him a DIFFERENT id: wallpaper-app-afbaf
+           (Firebase appends random characters when a name is taken.)
+
+  [08:54]  Claude can't find the project: "What's the project id shown there?
+           (Confirm it's cristian-wallpapers or tell me [the real one])"
+
+  FIX: paste the URL from your browser - it contains the real id. Don't retype
+  it from memory.
+
+  ALSO: creating a Firebase project forces you to create a Google Analytics
+  account too. Tedious, but you cannot skip it.
+
+
+--------------------------------------------------------------------------------
+ WHAT CLAUDE DID THAT YOU DID NOT ASK FOR
+--------------------------------------------------------------------------------
+
+  - Generated real 400px-wide WebP thumbnails with sharp
+    (stars 400x600 = 19 KB, ocean 400x712 = 33 KB). Total payload 781 KB.
+
+  - Set cache headers itself: images get Cache-Control immutable (1 year),
+    catalog.json gets max-age=300 so new wallpapers appear within ~5 minutes.
+
+  - Handled the NO-INTERNET case without being told, keeping the two
+    wallpapers bundled as an offline fallback with loading / error / offline
+    states. Nobody mentioned offline. That is why people love these models.
+
+  - Wrote catalog/README.md as a full "deploy + how to add more wallpapers"
+    guide.
+
+  Also worth noticing: Firebase is a GOOGLE product. Where possible, prefer
+  Google products - you are less likely to be penalized and they tend to fit
+  together, like the Apple ecosystem.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 2 ---
+I'd like to use Firebase to host my images. Can you make that work?
+
+--- 3 ---
+I've logged in. continue
+
+--- 4 ---
+should I run it in command prompt or powershell?
+
+--- 5 --- (replace with YOUR error text)
+I got an error: <paste the whole error message here>
+
+--- 6 ---
+commit this on a branch
+
+================================================================================
+ There will be serious waiting in this lesson. Get a coffee. This set-up is
+ done once, then you can concentrate on everything else.
+================================================================================

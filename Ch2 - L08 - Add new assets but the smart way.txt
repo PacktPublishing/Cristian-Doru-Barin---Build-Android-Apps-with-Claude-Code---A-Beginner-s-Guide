@@ -1,0 +1,178 @@
+================================================================================
+ CHAPTER 2 - LESSON 8
+ ADD NEW ASSETS BUT THE SMART WAY
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  You add three new wallpapers - and instead of doing it by hand, you get
+  Claude to build a reusable pipeline. Then you question one of its earlier
+  choices and get it to prove the answer with a test instead of an opinion.
+
+  START A NEW SESSION for this.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:00]  PROMPT 0  - housekeeping from last lesson
+
+    delete the firebase project
+
+    (Claude can't - you delete it in the Firebase console yourself.)
+
+
+[00:54]  PROMPT 1  - state the objective, not the steps
+
+    I want to add a few new wallpapers to my app, but I need them resized and compressed before being uploaded to the server and then sent to users
+
+    NOTE "a few" - deliberately vague on the number. And notice what is NOT in
+    this prompt: no pixel size, no format, no quality setting, no script. I
+    state the OBJECTIVE and lets Claude propose the pipeline.
+
+    That is exactly what he was hoping for, and Claude delivered: it wrote a
+    reusable script so you never have to do this by hand again.
+
+    SURPRISE: I had downloaded the new images from Unsplash.com before hitting
+    record - and Claude FOUND them on its own.
+
+
+[02:22]  PROMPT 2
+
+    commit this on a branch
+
+
+[02:50]  PROMPT 3  - two things at once
+
+    commit and push. how can I see the new images now?
+
+
+[03:08]  PROMPT 4  - never trust the summary, test it
+
+    yes, launch it and screenshot the gallery
+
+    Claude says everything works. Fine. Make it PROVE it on the phone. And then look at the phone yourself.
+
+
+[04:08]  PROMPT 5  - the best prompt in this lesson
+
+    how much space would we save if we shrunk the image size from 2600 pixels to say 1600? can you show me multiple sizes so I can see where the quality starts to degrade? or can you do that on your own? 2600 seems a bit high for most phones
+
+    READ THIS ONE TWICE. It contains:
+      - a specific question with numbers        (2600 -> 1600, how much saved?)
+      - a request for EVIDENCE, not an opinion  (show me multiple sizes)
+      - permission to disagree                  ("or can you do that on your own?")
+      - the reasoning behind the question       ("2600 seems a bit high")
+
+    I am chatty on purpose so Claude can sense where he is coming from and what the objective is.
+
+    AND CLAUDE PUSHED BACK, which is the whole point:
+      it REJECTED 1600 (quality loss it called "softness"), but LIKED the idea of testing a range, and ran 2600 down to 1200.
+
+
+--------------------------------------------------------------------------------
+ DECISION POINTS
+--------------------------------------------------------------------------------
+
+[01:00]  Q: "Are these the right 3 images, and do my drafted titles/subtitles
+             work?" and "After processing, should I upload straight to your
+             live R2 bucket, or process locally so you can review first?"
+         Options: Use my drafts / I'll edit titles / Type your own answer
+         I PICK: Use my drafts
+
+         WHY: the titles genuinely don't matter for a demo, and letting Claude
+         name things costs you nothing here. On a real app with real artwork
+         you'd write your own.
+
+[05:18]  Q: "Re-encode the catalog at a smaller height and re-upload to live R2?"
+         Options on screen (with Claude's own notes):
+           - 2000px (Recommended)  "-29% smaller, no perceptible quality loss on normal phones. The knee of the curve."
+           - 2400px  "Only -12% smaller but truly indistinguishable from 2600. Safest if you value max sharpness on QHD phones."
+           - 1600px  "-47% smaller, but visibly softer on FHD+ phones (fur/texture go mushy)."           
+	   - Keep 2600px  "Leave everything as-is."
+         I PICK: 2000px
+
+[05:50]  Q: "Which images should I re-encode at the chosen height?"
+         Options: Whole catalog (all 5) / Just the 3 new ones
+         I PICK: Whole catalog
+
+         WHY: this is Claude covering for you. My next thought was going
+         to be "what about the original two?" - and Claude asked first.
+
+
+--------------------------------------------------------------------------------
+ THE EVIDENCE CLAUDE PRODUCED (this is what "prove it" looks like)
+--------------------------------------------------------------------------------
+
+  It built a side-by-side comparison grid, then LOOKED at its own output before
+  sending it: "Let me look at the comparison grid myself before sending it, to
+  confirm it's legible and see where softening actually kicks in."
+
+  Its read of the results:
+    2600 -> 2400  "no visible difference at all. 2400 already covers the common
+                   1080x2400 phone perfectly, so 2600 is slightly generous -
+                   you were right."
+    2000          "still excellent - I genuinely can't tell it from 2600
+                   on-screen, yet it's 29% smaller. This is the knee of the
+                   curve."
+    1600          "softening becomes visible - look at the deer's fur strands
+                   and the granite texture; they go a little mushy... on FHD+
+                   phones this is a real, noticeable drop because a 1600px
+                   image gets upscaled ~1.5x to fill the screen."
+
+  Recommendation: 2000px. "It validates your instinct without going so low that
+  it softens on the phones people actually use... I'd avoid 1600 - the extra
+  ~18% saving isn't worth the visible softening, especially since these are
+  downloaded on-demand anyway."
+
+  FOR A REAL APP with real artwork, ask to see individual images side by side at full size, not a shrunken composite.
+
+
+--------------------------------------------------------------------------------
+ THE COLD SHOWER
+--------------------------------------------------------------------------------
+
+  When I asked to see the new images, Claude gave me links to the server
+  instead of showing them on the phone. I had to be more specific.
+
+  We are so impressed with it most of the time that moments like this are
+  useful. Never trust what the AI says - test it yourself. Close the app fully,
+  reopen it, and look.
+
+
+--------------------------------------------------------------------------------
+ SOMETHING NICE CLAUDE DID UNASKED
+--------------------------------------------------------------------------------
+
+  It raised the case of a user who already has the OLD 2600px file cached on
+  their phone when the new one ships, and proposed cleaning up that process so
+  everything matches the design doc it wrote earlier. It said it wasn't
+  critical, but should be handled before release. I gave it the go-ahead.
+
+  Result: catalogue down to 1.73 MB, a 31% reduction, with quality intact.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+I want to add a few new wallpapers to my app, but I need them resized and compressed before being uploaded to the server and then sent to users
+
+--- 2 ---
+commit this on a branch
+
+--- 3 ---
+commit and push. how can I see the new images now?
+
+--- 4 ---
+yes, launch it and screenshot the gallery
+
+--- 5 --- (the "prove it" template - reuse this everywhere)
+how much space would we save if we shrunk the image size from 2600 pixels to say 1600? can you show me multiple sizes so I can see where the quality starts to degrade? or can you do that on your own? 2600 seems a bit high for most phones
+
+--- GENERIC VERSION ---
+what would we gain if we changed <X> to <Y>? can you show me a few options so I can see where it starts to get worse? <your reasoning>
+
+================================================================================
+ Ask for evidence, not opinions. "Show me" beats "tell me" every single time.
+================================================================================

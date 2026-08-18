@@ -1,0 +1,175 @@
+================================================================================
+ CHAPTER 4 - LESSON 4
+ SERVER-SIDE PUSH - SEND OFFERS ON DEMAND, FOR FREE
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  The second kind of notification: the one where you sit at your desk, type a
+  message, and fire off a campaign on the spot - "50% off VIP, today only."
+
+  The free reminders bring people back on a SCHEDULE. This one brings them back ON COMMAND, whenever you have a reason.
+
+  START A NEW SESSION for this.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1  - the whole feature
+
+    I want to enable server-side push notifications so I can send different messages from time to time like a special 50% off promotion for VIP. I propose Firebase, but I'm open to other options that have a free tier.
+
+    THREE THINGS IN ONE SENTENCE:
+      1. WHAT   - server-side push notifications
+      2. WHY    - so I can send a 50% off VIP promotion
+      3. BUDGET - I propose Firebase, but I'm open to other options that have
+                  a free tier
+
+    I did NOT dictate the solution. I handed over the PROBLEM and the BUDGET
+    and let Claude do its job. That is why the answer came back better than the proposal.
+
+
+[03:50]  PROMPT 2  - answering the rename question (see below)
+
+    Keep com.example for now (in your case, you won't have this situation if you've already renamed it)
+
+--------------------------------------------------------------------------------
+ WHAT A GOOD PARTNER DOES WITH YOUR PROPOSAL
+--------------------------------------------------------------------------------
+
+  Chris proposed Firebase. Instead of nodding and charging in, Claude read the
+  app first and then laid the options out in a table [~02:00].
+
+  AND IT TALKED ME OUT OF SPENDING:
+    "I'd skip OneSignal. Its free tier is fine (unlimited mobile push
+     subscribers), but on Android it's a wrapper that still requires a Firebase
+     project underneath."
+    An extra piece of software, one more thing between you and your user, for
+    no real gain.
+
+  THE ROW THAT DECIDED IT: the aggressive battery managers on Realme and
+  Xiaomi phones - exactly like the test phone - CHOKE THE LOCAL SCHEDULER. A
+  real push punches straight through, even while the phone is asleep.
+
+  And sending those messages through Firebase is free. Exactly what the budget
+  asked for.
+
+  Claude names the exact product it recommends: FCM - Firebase Cloud Messaging,
+  with data messages and client-side targeting. "Free forever, no backend."
+
+
+--------------------------------------------------------------------------------
+ DECISION POINT [03:48] - the rename
+--------------------------------------------------------------------------------
+
+  Claude stops BEFORE writing a line of code:
+
+    "google-services.json is keyed to your package name, and your applicationId
+     is still com.example.wallpapers - which Play rejects, as your own build
+     file notes. If we set up Firebase now and rename later, you'll register the
+     app in Firebase twice. Not painful, but avoidable if we rename first."
+
+  Options:
+    - YOU SHOULD RENAME IT  "Tell me the final applicationId (e.g.
+      ro.zupzup.wallpapers) and I'll rename it, then register Firebase once
+      against the real package."
+
+    - KEEP COM.EXAMPLE FOR NOW  "Works for testing, but you'll add a second
+      Android app in Firebase and swap google-services.json when you eventually
+      rename."
+
+  I PICK: keep com.example for now - it is a quick job either way.
+
+  FOR YOUR REAL APP: PICK A GOOD PACKAGE NAME FROM THE START. It becomes your
+  permanent identity on the store and can never be changed or reused.
+
+
+--------------------------------------------------------------------------------
+ THE CATCH - the best moment in this lesson
+--------------------------------------------------------------------------------
+
+  [04:00] "One thing I found changes the design, and it's worth flagging before
+           I write code."
+
+  Claude went and read our own opt-in sheet, and found this:
+
+    "The opt-in sheet promises: 'We'll nudge you at 6pm... and once on Saturday
+     morning... That's all' - and Notifications.kt:68 calls breaking that
+     promise 'a bait and switch.' 
+
+Adding promos on top of that consent would do exactly what your own code warns against. Since you're pre-launch with
+     zero users, the clean fix is to make the sheet honest now rather than silently upgrade anyone later."
+
+  It caught US being dishonest, using a comment WE had written, and refused to quietly break the promise.
+Funny stuff
+
+  THE FIXED WORDING (see it on the phone at ~12:00):
+    "We'll nudge you at 6pm... once on Saturday morning... and now and then if
+     there's a deal on VIP. That's all - and you can turn any of them off whenever you like."
+
+
+--------------------------------------------------------------------------------
+ THE BUSINESS SENSE BAKED IN
+--------------------------------------------------------------------------------
+
+  - A 50%-off-VIP deal should NOT go to people who are already VIP. They pay
+    already; you would just annoy them. It goes to non-subscribers, to win them
+    over.
+
+  - When they tap it, it should land them on the SUBSCRIPTION page, not in the
+    gallery. That is a DEEP LINK - sending the user to a specific place in the
+    app instead of the front door. (Think chrisbarin.com versus a link straight
+    to the exact course they want.)
+
+  - Claude gives "who counts as VIP" a SINGLE definition, the same one billing
+    uses - so the list of who gets the offer can never drift out of step with
+    who is actually paying.
+
+  - It also verified library versions against Google's own Maven metadata
+    rather than trusting a web search: "Search summaries aren't reliable enough
+    to pin a build on."
+
+
+--------------------------------------------------------------------------------
+ THE SECURITY INSTINCT WORTH NOTICING [~07:00]
+--------------------------------------------------------------------------------
+
+  The key Claude creates to send those messages is a PRIVATE key - one that can
+  push to every single user at once. It is the key to the vault.
+
+  The very first thing Claude does with it is add it to the list of files that
+  NEVER leave your computer (.gitignore). Without being asked.
+
+  Do not undo that. Do not paste that key anywhere.
+
+
+--------------------------------------------------------------------------------
+ WHAT YOU END UP WITH
+--------------------------------------------------------------------------------
+
+  - A separate notification channel just for offers
+  - The messaging service registered
+  - A small script to send campaigns
+  - A FOURTH switch in Settings: "Offers - Now and then, when there's a deal
+    on VIP", so people can turn promos off without losing the other three
+  - An honest banner at the top of Settings if notifications are off at the
+    phone level, with a "Turn on" button right there. No switches that only
+    pretend to work.
+
+  What is still missing: there is no real Firebase project behind it yet. That
+  is the next lesson, and it happens in a BROWSER, not in the code.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+I want to enable server-side push notifications so I can send different messages from time to time like a special 50% off promotion for VIP. I propose Firebase, but I'm open to other options that have a free tier.
+
+--- THE SHAPE TO REUSE ---
+I want to <goal> so I can <business reason>. I propose <your idea>, but I'm open to other options that have a free tier.
+
+================================================================================
+ Hand over the problem and the budget. Do not dictate the solution.
+================================================================================

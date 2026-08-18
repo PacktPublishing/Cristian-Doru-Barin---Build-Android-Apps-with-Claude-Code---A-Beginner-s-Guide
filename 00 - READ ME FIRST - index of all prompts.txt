@@ -1,0 +1,135 @@
+================================================================================
+ MAKE APPS WITH CLAUDE CODE
+ PROMPT COMPANION - every prompt from the course, with timestamps
+================================================================================
+
+HOW TO USE THESE FILES
+  One file per lesson that contains prompts. Each file has:
+    - the exact prompts, with the timestamp where they appear in the video
+    - every question Claude asks, the options it offered, which one was chosen
+      and WHY
+    - what Claude did WITHOUT being asked (this is where you learn the most)
+    - a COPY-PASTE BLOCK at the bottom with just the prompts, in order
+
+  Timestamps refer to the FINAL published video for that lesson.
+
+  IMPORTANT: AI is non-deterministic. Paste the exact same prompt and you will
+  get a slightly different result. Different questions, different wording,
+  sometimes different choices. That is normal and expected, not a bug.
+
+
+--------------------------------------------------------------------------------
+ WHICH LESSONS HAVE FILES
+--------------------------------------------------------------------------------
+
+  There is a file for every lesson where something is typed into Claude.
+  Lessons that are pure explanation have no prompts, so they have no file.
+
+  CHAPTER 1 - Introduction
+    L03  Our first project in Claude Code          2 prompts
+    L12  How to work with certainty (GitHub)       3 prompts
+    L13  How to make changes and use GitHub        6 prompts
+
+  CHAPTER 2 - Building the app
+    L01  Start building the app                    1 prompt
+    L02  Launching the app                         3 prompts
+    L04  Make Claude optimize + save to GitHub     3 prompts
+    L05  Moving from local to a server             6 prompts
+    L06  How to get answers that are helpful       3 prompts (side chat)
+    L07  From Firebase to Cloudflare               6 prompts
+    L08  Add new assets but the smart way          5 prompts
+
+  CHAPTER 3 - Monetization
+    L02  How to show ads in your app               2 prompts
+    L03  Explore multiple ad formats               1 prompt + 3 big decisions
+    L04  Improving the experience (splash screen)  2 prompts
+    L06  Add more features for extra engagement    8 prompts
+    L07  Finding new ways to add ads (search)      2 prompts
+    L08  Create a subscription (VIP)               3 prompts
+    L09  Tech debt and design debt                 3 prompts
+
+  CHAPTER 4 - Take it to the next level
+    L02  Push notifications - bring users back     1 prompt
+    L03  Push notifications - test and ship        2 prompts
+    L04  Server-side push - send offers            2 prompts
+    L05  Server-side push - wiring up Firebase     4 prompts
+    L06  Ask for ratings - the smart way           1 prompt
+    L07  Subtle live effects                       1 prompt
+    L08  Onboarding - sell in 3 screens            1 prompt
+    L09  Onboarding - polish and ship              6 prompts
+    L10  Analytics - crashes and numbers           1 prompt
+    L11  A remote control for your app             1 prompt
+    L12  Speak their language                      1 prompt
+
+  CHAPTER 5 - Publishing on Google Play
+    (one combined file - 3 suggested prompts + the full publishing checklist)
+
+  CHAPTER 6 - Optimize and scale
+    L02  Paywall design and pricing psychology     2 prompts
+    L05  Ad consent and privacy                    3 prompts
+
+
+--------------------------------------------------------------------------------
+ THE TEN PROMPT PATTERNS WORTH MEMORISING
+--------------------------------------------------------------------------------
+
+  1. ASK FOR OPTIONS, NOT ORDERS
+       I want to <goal> so that <why it matters to my users>. what options do we have?
+     If you give an order, Claude obeys - even when your idea is bad. If you ask, it will tell you what you missed.
+
+  2. GET THE PLAN BEFORE THE CODE
+       I want to add <feature>. what would we need to do? don't execute, just tell me the plan. the goal for me is <business reason>.
+     One cheap message. Saves a 40-minute build in the wrong direction.
+
+  3. STATE THE WHY, NOT JUST THE WHAT
+       ...so the user gets to see more of the photos
+       ...so the app downloads faster
+     The reason is what lets Claude make good decisions you didn't specify.
+
+  4. DESCRIBE THE MOMENT AND THE FEELING, NOT THE FILE
+       trigger it at a happy moment - right after someone successfully sets a wallpaper
+     Tell it "put the popup in this file" and you get a popup in that file.
+     Tell it "at a happy moment" and it goes LOOKING for the happy moment.
+
+  5. THE UNBLOCKER - never let a missing piece stop the work
+       i don't have <the thing> just yet, but continue as much as possible
+
+  6. TELL IT WHAT YOU ALREADY HAVE
+       we already have a Firebase project from the push notifications, so reuse it
+     Saves whole lessons of repeated setup.
+
+  7. HAND THE ERROR STRAIGHT BACK
+       I got an error: <paste the whole thing>
+     Don't Google it. Don't panic. Paste it.
+
+  8. ASK FOR EVIDENCE, NOT OPINIONS
+       can you show me multiple sizes so I can see where the quality starts to degrade?
+     "Show me" beats "tell me" every single time.
+
+  BONUS - when a multiple-choice screen confuses you, there is always a
+  "Type your own answer here" box. Use it:
+       I don't understand this choice, I'm a beginner, help me choose
+
+  BONUS - the one to run before every release:
+       is this app ready to go live? check everything and tell me what's missing
+
+
+--------------------------------------------------------------------------------
+ THE HABITS THAT MATTER MORE THAN ANY PROMPT
+--------------------------------------------------------------------------------
+
+  ONE SESSION PER TASK. A long session degrades invisibly - like whisky quietly
+  being watered down. You cannot spot it, so manage it by habit.
+
+  DON'T WORK IN TWO SESSIONS AT ONCE. You will see exactly why in Ch3 L06.
+
+  COMMIT AND PUSH WHENEVER SOMETHING WORKS. commit = save, and push = upload.
+
+  READ THE LONG REPLIES. Pause the video and read them. Skipping over key areas
+  is exactly how you make bad decisions - and if you never read what the model
+  says, you won't learn what to ask for in your next app.
+
+  TEST IT YOURSELF. Never trust the summary. "Done" and "verified on your
+  phone" are different sentences.
+
+================================================================================

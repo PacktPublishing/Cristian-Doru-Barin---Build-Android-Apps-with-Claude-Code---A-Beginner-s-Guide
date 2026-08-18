@@ -1,0 +1,130 @@
+================================================================================
+ CHAPTER 4 - LESSON 12
+ SPEAK THEIR LANGUAGE - UNLOCK NEW MARKETS
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  One prompt potentially multiplies your audience. This is one of the
+  highest-value things you can do once your app is solid, and most solo
+  developers never bother - which is exactly why it is an opportunity for you.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1
+
+    Prepare the app for translation - move all the visible text out of the code and into a proper translations setup. Then add Spanish and Portuguese. The app should automatically show the right language based on the user's phone settings, and fall back to English if their language isn't available. Afterwards, check the screens in both new languages and fix anything where the longer text breaks the layout.
+
+    FOUR PARTS:
+      1. the plumbing    - move text out of the code into a translations setup
+      2. the languages   - Spanish and Portuguese
+      3. the behaviour   - follow the phone, fall back to English
+      4. THE CLEAN-UP    - check the screens and fix anything that breaks
+
+--------------------------------------------------------------------------------
+ THE BIG PICTURE
+--------------------------------------------------------------------------------
+
+  Your app is in English. English is huge, no doubt. But most of the planet
+  doesn't speak it as a first language. There are enormous numbers of people in
+  Latin America, Indonesia, India, across the Middle East and Europe who would
+  love your app and scroll straight past it because it isn't in their language.
+
+  Add Spanish, or Portuguese, or Hindi, or Arabic, and you unlock ENTIRE
+  COUNTRIES that were invisible to you before.
+
+  AND HERE IS THE BUSINESS MATH THAT TIES BACK TO CHAPTER 3:
+    Advertising in the US, UK and Australia is brutally expensive - everyone is
+    competing for those premium English-speaking users. The flip side is that
+    getting users in other countries can be dramatically cheaper. An install
+    that costs you $2 in the States might cost a few cents in Brazil or
+    Indonesia.
+
+    Users in those countries typically spend less per person - that is the
+    trade-off and it is real. But when installs are that cheap and your app
+    feels native to them, the math can work out very nicely, especially for an
+    AD-SUPPORTED app where you mainly need eyeballs.
+
+
+--------------------------------------------------------------------------------
+ THE TWO THINGS YOU CAN TRANSLATE (most people only do the first)
+--------------------------------------------------------------------------------
+
+  1. THE APP ITSELF - buttons, menus, onboarding, the subscription screen. When
+     a user in Mexico opens your app and everything is in fluent Spanish, it
+     feels like it was made just for them. That builds trust, and trust
+     converts to downloads and sales.
+
+  2. YOUR STORE LISTING - the title, description and screenshots on your Play
+     Store page. AND THIS ONE MIGHT MATTER MORE.
+
+     Remember ASO? People in Brazil SEARCH IN PORTUGUESE. If your title and
+     description are only in English, you are basically invisible to them in
+     search. Translate your listing and suddenly you show up when millions of
+     people search in their own words. That is free traffic from a whole new
+     country, and it is a shame to leave it on the table.
+
+--------------------------------------------------------------------------------
+ THREE WARNINGS
+--------------------------------------------------------------------------------
+
+  1. AI TRANSLATION IS GOOD, NOT PERFECT - especially for a sales pitch or
+     clever wording. If a market becomes important and starts making real
+     money, get a real human who speaks the language to check your key screens
+     and your store description.
+
+     MACHINE-TRANSLATE TO GET STARTED FAST AND CHEAP. POLISH THE MARKETS THAT
+     PROVE THEMSELVES.
+
+  2. DON'T TRANSLATE INTO TWENTY LANGUAGES AT ONCE. Pick one or two. Spanish
+     and Portuguese are fantastic first choices because together they cover a
+     staggering number of people. Add them, then watch the ANALYTICS you set up
+     two lessons ago to see whether users from those countries actually show up
+     and stick around. If it works, add more. LET THE DATA LEAD YOU.
+
+  3. TEXT GETS LONGER WHEN YOU TRANSLATE IT. A short English word can become a
+     long one in Spanish, and a much longer one in German, and it will happily
+     break a layout you were proud of.
+
+     THAT IS EXACTLY WHY THE LAST LINE IS IN THE PROMPT. Watch around 08:00 -
+     Claude catches and fixes an overflowing label. This is the kind of thing
+     that used to ship broken because nobody thought to look. ALWAYS LOOK.
+
+
+--------------------------------------------------------------------------------
+ THE TECHNICAL KEY [~02:30]
+--------------------------------------------------------------------------------
+
+  Instead of words scattered and hardcoded all over the app, Claude gathers them
+  into organized language files. Once that is done, ADDING A NEW LANGUAGE IS
+  JUST ADDING ONE MORE FILE.
+
+  It is a standard, well-trodden path and Claude knows it well. It is also
+  exactly the sort of tedious, mechanical job that used to cost a developer a
+  full day - and you watch it happen in a couple of minutes.
+
+--------------------------------------------------------------------------------
+ HOW TO TEST IT
+--------------------------------------------------------------------------------
+
+  Change your PHONE'S language and walk through the whole app. The app simply
+  follows (see it live in Spanish around 06:30).
+
+  Look carefully at the buttons. Then do your store listing too when you get there.
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (swap in your languages)
+Prepare the app for translation - move all the visible text out of the code and into a proper translations setup. Then add Spanish and Portuguese. The app should automatically show the right language based on the user's phone settings, and fall back to English if their language isn't available. Afterwards, check the screens in both new languages and fix anything where the longer text breaks the layout.
+
+--- FOR YOUR STORE LISTING (do this too) ---
+translate my Play Store listing - title, short description and full description - into Spanish and Portuguese. keep the main keywords natural in each language, don't keyword-stuff.
+
+================================================================================
+ I've seen apps that were flat in English suddenly take off once they spoke to
+ Latin America or Southeast Asia.
+================================================================================

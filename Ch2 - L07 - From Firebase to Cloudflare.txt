@@ -1,0 +1,200 @@
+================================================================================
+ CHAPTER 2 - LESSON 7
+ FROM FIREBASE TO CLOUDFLARE
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  You throw away work you just did, because you found out there was a better
+  way. This is a skill, not a failure.
+
+  You also learn what happens when you are VAGUE: one missing word ("R2")
+  forces a decision you didn't want to make.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:16]  PROMPT 1  - the pivot
+
+    I changed my mind. let's use cloudflare for serving images. remove firebase and go with cloudflare. tell me if you need anything from me
+
+    THE MISTAKE IS IN THIS PROMPT. I said "cloudflare". The side chat had
+    said "Cloudflare R2". Because he dropped the R2, Claude offered us a
+    choice I shouldn't have had - Cloudflare PAGES (marked Recommended) vs
+    Cloudflare R2. Two completely different products.
+
+    Note the last clause though - "tell me if you need anything from me" - that
+    is a good habit. It invites Claude to ask instead of guessing.
+
+
+[01:16]  PROMPT 2  - back to the side chat, because "Recommended" looked wrong
+
+    cloudflare pages seems to be recommended by claude. or cloudflare r2 which one should I use
+
+    Claude's answer, in short:
+      "Those are two different products for two different jobs...
+       Cloudflare PAGES = hosting a website or frontend. Free, no credit card.
+       Cloudflare R2 = object storage for files your app downloads. Requires
+       adding a card/PayPal to activate.
+
+       I recommended R2, not Pages. Pages isn't designed to be an image backend
+       for an app... Cloudflare's own guidance is to keep images, attachments
+       and downloads out of the Pages bundle and use R2 to avoid egress fees."
+
+    THE LESSON: the option labelled "Recommended" is not automatically right.
+    It is a suggestion from a model that half-guessed what you meant. When a
+    recommendation feels off, pause the coding session and ask in the side chat.
+
+
+[04:22]  PROMPT 3
+
+    yes, commit and push
+
+
+[04:40]  PROMPT 4  - never nod along to a word you don't know
+
+    what's a PR? what do you recommend?
+
+    Claude offered to open a PR. I had no idea and I asked. Two questions in
+    six words: what is it, and what should I do. This is more about how teams
+    of coders work and how your project looks to someone hiring you - but ask
+    anyway. I went with merge.
+
+
+[05:06]  PROMPT 5
+
+    set up the custom domain
+
+
+[06:16]  PROMPT 6
+
+    commit and push, merge like before
+
+
+--------------------------------------------------------------------------------
+ DECISION POINTS
+--------------------------------------------------------------------------------
+
+[01:02]  Q: Cloudflare Pages (Recommended) or Cloudflare R2?
+         I PICK: R2 - after checking in the side chat.
+         WHY: Pages is for websites. R2 is for files your app downloads.
+         The credit card is the reason I avoided R2 in the first place -
+         but it stays free for our usage.
+
+[05:20]  Q: how do you want to handle the production URL for the images?
+         Claude first found: "your Cloudflare account currently has zero
+         domains (zones) on it."
+
+         OPTIONS ON SCREEN:
+           - Worker on *.workers.dev
+             "a small Cloudflare Worker that serves the R2 bucket from a free
+              <name>.workers.dev URL. Not rate-limited, still R2, no domain or
+              purchase needed."
+
+           - Use my own domain
+             "You own a domain (or will register one) and add it to Cloudflare,
+              then I attach cdn.<domain> to the bucket. Best long term.
+              Requires changing nameservers at your registrar."
+
+           - Keep r2.dev for now
+             "for a personal/low-traffic app it's genuinely fine" (but it is
+              rate-limited / dev-only)
+
+         I PICK: Worker on *.workers.dev
+         WHY: no domain to buy, no nameservers to move, and no real downside
+         at this stage.
+
+[05:48]  Claude then asks: "What workers.dev subdomain word do you want for your
+         Cloudflare account? (Your Worker becomes
+          wallpapers-cdn.<this>.workers.dev)"
+         I uses my first name.
+
+
+--------------------------------------------------------------------------------
+ THINGS YOU WILL DO BY HAND
+--------------------------------------------------------------------------------
+
+  [02:00]  Create the Cloudflare account (the GitHub account you already have
+           speeds this up)
+
+  [02:02]  Windows Firewall popup -> Allow
+
+  [02:48]  "Add R2 subscription to my account" - you must add billing details.
+           THERE WILL BE NO CHARGE at our usage level. Blur/hide anything
+           sensitive if you record.
+
+  [~03:20] Log in via a command, then Chrome asks you to authorize -> Yes
+
+  A HABIT WORTH BUILDING (mentioned in the lesson): when a screen confuses you,
+  take a SCREENSHOT of just that part and paste it into Claude. Use the side
+  chat for that if you are watching your usage.
+
+
+--------------------------------------------------------------------------------
+ THE ANSWER THAT SAVED THE ANALYTICS PLAN
+--------------------------------------------------------------------------------
+
+  I worried that dropping Firebase Storage meant losing Firebase Analytics.
+  The side chat cleared things up:
+
+    "They're two separate Firebase products... adding Firebase Analytics does
+     not require using Firebase Storage. Keep Firebase Analytics for your app
+     and host your images on Cloudflare at the same time. You lose nothing."
+
+    Firebase Analytics: genuinely free, unlimited, forever.
+    Firebase Storage:   free tier is small; a wallpaper app burns the download
+                        allowance fast, then ~$0.12/GB egress.
+    Cloudflare R2:      10 GB storage + 10M reads/month free, and ZERO EGRESS
+                        always. Past the free tier, $0.015/GB storage and still
+                        $0 egress.
+
+    "Bottom line: don't frame it as Firebase vs Cloudflare. Use Firebase
+     Analytics (free) for your analytics + Cloudflare R2 (zero egress) for
+     images."
+
+  This is the exact pattern to reuse: when a change seems to force a trade-off,
+  ask whether it actually does. Often it doesn't.
+
+
+--------------------------------------------------------------------------------
+ END STATE
+--------------------------------------------------------------------------------
+
+  - Images served from Cloudflare R2 through a free *.workers.dev Worker
+  - Firebase removed from the app (the empty Firebase project stays in the
+    console - Claude cannot delete it, you do that yourself)
+  - Firebase Analytics still available for later
+  - Everything committed, PR merged into main, feature branch deleted
+
+  It is up to you whether you install Firebase and mirror all these steps, or
+  jump straight to Cloudflare. I showed the whole detour on purpose so you
+  see how these decisions actually go.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (better version - name the exact product)
+I changed my mind. let's use cloudflare R2 for serving images. remove firebase and go with cloudflare R2. tell me if you need anything from me
+
+--- 2 --- (side chat, when a "Recommended" option looks wrong)
+claude is recommending <option A>. or <option B>. which one should I use for my case?
+
+--- 3 ---
+yes, commit and push
+
+--- 4 ---
+what's a PR? what do you recommend?
+
+--- 5 ---
+set up the custom domain
+
+--- 6 ---
+commit and push, merge like before
+
+================================================================================
+ One vague word cost a decision. Name the exact product, plan or file when you
+ already know it.
+================================================================================

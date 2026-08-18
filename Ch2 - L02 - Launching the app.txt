@@ -1,0 +1,130 @@
+================================================================================
+ CHAPTER 2 - LESSON 2
+ LAUNCHING THE APP
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  You point Claude at your real images, it swaps them in, and the app runs on a
+  real phone. By the end of this lesson you have a working Android app.
+
+  At the end of this lesson: go back to lesson 1 and work along, pausing as
+  often as you need. Do not continue past this point until your app runs.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:52]  PROMPT 1  - fixing the image problem from lesson 1
+
+    the images are here: C:\apps\wallpaper app - android\images
+
+    Claude had asked you to drop the files in a folder called "incoming" - a
+    folder that DOES NOT EXIST. That looks like a firm instruction but it isn't.
+    Put them anywhere. I made a folder called "images" instead, moved the
+    two files in, and copied the path with one click (right-click the address
+    bar -> Copy address, then Ctrl+V into Claude).
+
+    Plain, one-line, no ceremony. That is all it takes.
+
+
+[02:20]  PROMPT 2  - after choosing the phone route
+
+    launch the app on my real connected phone
+
+
+--------------------------------------------------------------------------------
+ THE BIG DECISION POINT - 4 options at [02:00]
+--------------------------------------------------------------------------------
+
+  Claude finally admits the emulator won't boot:
+    "Needs hardware acceleration. Windows Hypervisor Platform is off... This
+     emulator version (36.6) dropped arm64-on-x86 support entirely. Everything
+     is staged and ready (SDK, the wp_test AVD, the APK) - I just can't cross
+     the virtualization gap without a host change I'm not able to make from
+     here. How would you like to do the actual on-device test?"
+
+  THE FOUR OPTIONS ON SCREEN:
+
+    1. USE MY ANDROID PHONE
+       "enable USB debugging and plug it in. I'll install the APK and drive the
+        set-wallpaper flow on your real device right now - no reboot, best
+        fidelity."
+
+    2. ENABLE WHPX + REBOOT
+       "I give you 2 admin commands to turn on Windows Hypervisor Platform.
+        You reboot... Reboot ends this session."
+
+    3. TRY LEGACY ARM EMULATOR
+       "download an older emulator + older system image... large download, very
+        slow to boot, and may not work with a modern app - best-effort only."
+
+    4. SKIP THE DEVICE TEST
+       "Take the built + validated APK as-is. I hand off install instructions
+        and a one-command script you can run yourself later."
+
+    (plus the usual "Type your own answer here")
+
+  I PICK: 1 - Use my Android phone
+  WHY: no reboot, and it keeps the session alive. Rebooting would have killed
+  the whole session and 25 minutes of set-up state. Option 3 is a rabbit hole.
+  Option 4 means shipping untested code, which defeats the point.
+
+  READ THESE OPTION LISTS PROPERLY. Claude tells you the cost of each one.
+  Notice "Reboot ends this session" - that single phrase is the deciding factor.
+
+
+--------------------------------------------------------------------------------
+ WHAT CLAUDE DOES WITHOUT BEING ASKED
+--------------------------------------------------------------------------------
+
+  [01:20]  It opens both photos and MAPS them to the right slots by content
+        
+  [01:22]  It spots that they are enormous (4000x6000 and 3070x5464) and says
+           full-res "would risk out-of-memory when decoded into wallpaper
+           bitmaps". It downscales to ~2600px tall on its own.
+           We did not ask for this. This is a smart model earning its keep.
+           (2600px is still generous for a phone. We fix that in lesson 8.)
+
+  [02:28]  It finds the phone already connected over Wi-Fi ADB
+           
+  [04:10]  It writes what it learned to memory so future sessions don't
+           re-discover it, AND updates its own memory index because the old
+           note still claimed the emulator "can't boot".
+
+--------------------------------------------------------------------------------
+ WHAT YOU GET - the first version of the app
+--------------------------------------------------------------------------------
+
+  APK size: 15.87 MB  (very big for two images - we fix this in lesson 4)
+  Built with: Kotlin + Jetpack Compose (Material 3)
+
+  Claude built, WITHOUT being asked:
+    - a wallpaper gallery grid with image previews
+    - titles and short descriptions ("Starlit Pines - over the forest",
+      "Turquoise Shore - where the waves meet the sand")
+    - a full-screen preview screen
+    - a "Set wallpaper" button with an icon
+    - Home / Lock / Home & lock screen options via WallpaperManager
+    - an app name ("Wallpapers") and an app icon
+
+  You asked for none of that. A cheaper model or a lower effort level would
+  have given you a plain black button with white text - or nothing at all.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (change the path to yours)
+the images are here: C:\apps\wallpaper app - android\images
+
+--- 2 ---
+launch the app on my real connected phone
+
+--- 3 ---
+tap apply and check logcat
+
+================================================================================
+ Even with the same model, the same effort level and the exact same prompts,
+ your result will be slightly different. That is normal and expected.
+================================================================================

@@ -1,0 +1,127 @@
+================================================================================
+ CHAPTER 4 - LESSON 11
+ A REMOTE CONTROL FOR YOUR APP - TWEAK WITHOUT UPDATING
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  Analytics gave you eyes. Remote Config gives you HANDS - the ability to reach
+  into a live app and change things without shipping a new version.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1
+
+    Add Firebase Remote Config, using the same Firebase project. Move the subscription price and how often the VIP popup appears out of the code and into Remote Config so I can change them from the dashboard without releasing a new version. Give them sensible default values baked into the app in case it can't reach the server.
+
+    THE LAST SENTENCE IS THE ONE TO STEAL:
+      "Give them sensible default values baked into the app in case it can't reach the server."
+
+    Without it, somebody opens your app on a train with no signal and stares at a blank paywall. ALWAYS HAVE A DEFAULT BAKED IN.
+
+    And again: "using the same Firebase project" - tell Claude what you already have.
+
+
+--------------------------------------------------------------------------------
+ THE PROBLEM THIS SOLVES
+--------------------------------------------------------------------------------
+
+  You want to change your subscription price from 2.99 to 3.99. Or show the VIP
+  popup a little less often because it feels pushy. Or reword a button.
+
+  NORMALLY: edit the app, build a new version, upload it to the Play Store,
+  wait - sometimes days - for Google to review and release it. Then wait even
+  longer for users to actually update. All of that, for one number.
+
+  REMOTE CONFIG FLIPS IT. Certain settings live on the server instead of being
+  baked into the app. You log into a dashboard, change 2.99 to 3.99, hit
+  publish, and every user's app picks up the new value. No new version, no
+  Google review, no waiting.
+
+  THINK OF IT LIKE THE THERMOSTAT IN YOUR HOUSE. Without one, changing the
+  temperature would mean rebuilding the whole heating system. With one, you
+  just turn a dial. Remote Config is the dial for your app.
+
+  What Claude actually does [~02:30]: that price used to be a number sitting in
+  the code, frozen. Now it becomes a QUESTION the app asks the server every
+  time it starts - "what's the price today?" - with a fallback for when there
+  is no answer.
+
+
+--------------------------------------------------------------------------------
+ A/B TESTING - the part the pros obsess over
+--------------------------------------------------------------------------------
+
+  A way of answering questions with DATA instead of arguments.
+
+  Not sure whether 2.99 or 3.99 makes you more money? Instead of guessing, show
+  half your users one price and the other half the other price, at the same
+  time, automatically. Then wait and look at the numbers.
+
+  Maybe 3.99 makes fewer sales but MORE TOTAL MONEY. Maybe it kills your sales
+  completely. Now you know, for a fact, not from a hunch. Keep the winner, move
+  on.
+
+  That is the "A/B" - group A sees one thing, group B sees another, and reality
+  tells you which is better.
+
+  THINGS WORTH TESTING:
+    - two different onboarding pitches
+    - two button colors
+    - the paywall on onboarding screen two versus screen three
+    - a weekly price against a monthly one
+
+  Each test is modest on its own. Stacked over months they turn into an app
+  that is quietly optimized to earn more and keep more people.
+
+--------------------------------------------------------------------------------
+ THE LIMIT - don't waste your time
+--------------------------------------------------------------------------------
+
+  A/B TESTING ONLY GIVES USEFUL ANSWERS WHEN YOU HAVE ENOUGH USERS.
+
+  If you have 12 users, splitting them in half to compare two prices tells
+  you nothing - 6 people is noise, it is random luck.
+
+  So don't rush into heavy experimenting on day one. Get the app out, get
+  people coming in from those notifications and good ratings, and start running
+  experiments once there is real traffic to run them on.
+
+--------------------------------------------------------------------------------
+ HOW TO RUN AN EXPERIMENT PROPERLY
+--------------------------------------------------------------------------------
+
+  1. Pick ONE thing. Say the price.
+  2. Test exactly TWO options.
+  3. Let it run long enough to gather real numbers.
+  4. Look at TOTAL REVENUE, not just number of sales - a higher price with
+     fewer buyers can still win.
+  5. Lock in the winner. Pick your next experiment.
+
+
+--------------------------------------------------------------------------------
+ THE PROOF ON SCREEN [~07:00]
+--------------------------------------------------------------------------------
+
+  Change the value in the Firebase console. Publish. Restart the app on the
+  phone. New value. No update, no store, no waiting.
+
+  It is just a normal web page. No code, no build. This is the bit that feels
+  like a superpower the first time you do it.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (swap in the values YOUR app should be able to change remotely)
+Add Firebase Remote Config, using the same Firebase project. Move the subscription price and how often the VIP popup appears out of the code and into Remote Config so I can change them from the dashboard without releasing a new version. Give them sensible default values baked into the app in case it can't reach the server.
+
+--- THE GENERIC SHAPE ---
+Add Firebase Remote Config, using the same Firebase project. Move <value 1> and <value 2> out of the code and into Remote Config so I can change them from the dashboard without releasing a new version. Give them sensible default values baked into the app in case it can't reach the server.
+
+================================================================================
+ The mindset shift is the real prize: you stop being someone who ARGUES about
+ what might work, and become someone who TESTS and KNOWS.
+================================================================================

@@ -1,0 +1,121 @@
+================================================================================
+ CHAPTER 3 - LESSON 4
+ IMPROVING THE EXPERIENCE WITH ANOTHER SCREEN (SPLASH SCREEN)
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  Two tiny prompts. Thirty-two minutes of Claude fighting a screen flicker, and
+  it still doesn't fully win. This is the most honest lesson in the chapter
+  about what "AI builds it for you" really looks like.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:06]  PROMPT 1  - the follow-up Claude itself recommended last lesson
+
+    add the interstitial frequency cap
+
+
+[00:22]  PROMPT 2  - four words
+
+    add a splash screen
+
+    THE PROBLEM IT SOLVES: the app-open ad loads about a second after launch,
+    so the user sees the gallery flash, THEN the ad drops on top. Flashing
+    stuff is never a good idea - it is confusing and it feels broken. A splash
+    screen covers that gap so the ad feels deliberate instead of like a pop-up.
+
+
+--------------------------------------------------------------------------------
+ WHAT ACTUALLY HAPPENED - and why it matters more than the code
+--------------------------------------------------------------------------------
+
+  Claude agreed it was a good idea and got to work. Then it failed. Repeatedly.
+  Over thirty minutes.
+
+  The first version produced a splash (dark background, a moon and some stars -
+  Claude's own choice) but the flow was still wrong: splash -> GALLERY -> ad. 
+Exactly what we were trying to eliminate.
+
+  Watch what Claude does in the failure loop:
+    [03:28]  "No blank frames any more - the moon is on screen from 1.25s
+              straight through. But I need to check what f5/f6 are; the ad
+              should come before the gallery."
+
+    [03:36]  "I settle the splash when I call show(), but the ad activity takes
+              ~380ms to actually appear - and the gallery flashes into that gap.
+              The splash has to stay up until the ad is [really on screen]."
+
+    [03:48]  "On a warm foreground with no ad cached, the load takes 2-3s, so
+              the ad lands on top of the gallery. There's no splash to hide
+              behind there."
+
+  It measured. It formed a theory. It tested. It found FOUR real bugs, three of
+  which it had introduced itself, and it said so out loud.
+
+  ONE LIKELY CAUSE OF THE WHOLE MESS: after implementing all those ads in the
+  previous lesson, I did NOT start a new session. The chat was long and
+  performance degraded. You can never say that with certainty, but it is the
+  best guess.
+
+--------------------------------------------------------------------------------
+ THE DECISION CLAUDE HANDS BACK TO YOU [03:52]
+--------------------------------------------------------------------------------
+
+  In the end Claude gives up on a perfect result and puts the choice on you:
+
+    "A cold start now sits on the splash for roughly 5-6 seconds before the ad
+     appears - about 2s of debug-build startup plus ~2.8s for the ads SDK's
+     first-ever load. That is the inherent price of an app-open ad on a cold
+     start: the SDK simply can't produce one faster the first time. It'll
+     improve in release, but not to nothing.
+
+     If that feels too slow, the alternative is to stop waiting on cold start
+     entirely - show the gallery immediately and only serve app-open ads on
+     RETURNS to the app, where they're instant because they're preloaded.
+     That's a one-line change... and it costs you the cold-start impression.
+     Your call."
+
+  A COLD START is when the app is fully closed, not in the background. Every
+  system has to fire up, and it takes a while.
+
+  THE COMPROMISE ON OFFER: don't show the ad the first time the user opens the
+  app; only show it when they leave and come back. That assumes users will try
+  more than one wallpaper - which, with a decent variety, most will.
+
+  I take this option in the next lesson. It is yet another decision that
+  changes the trajectory of the app. Think about it for your own.
+
+
+--------------------------------------------------------------------------------
+ SOMETHING TO INTERNALISE
+--------------------------------------------------------------------------------
+
+  Claude is now good enough to catch most of its own mistakes without you
+  saying anything. That is new. With older models you constantly had to stop
+  them: "hey, you're missing the point, that's exactly the issue we're trying
+  to fix." Worse, they would claim a test passed when you could visually see it
+  fail.
+
+  It still misfires. But it now tells you HOW it misfired and what the
+  trade-off is. That is the difference.
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+add the interstitial frequency cap
+
+--- 2 ---
+add a splash screen
+
+--- 3 --- (the compromise, if the cold start feels too slow)
+yes only serve app-open ads on returns to the app
+
+================================================================================
+ Typically you would provide a full design for the app up front. Here we are in
+ building mode - taking it step by step and discovering what needs handling.
+================================================================================

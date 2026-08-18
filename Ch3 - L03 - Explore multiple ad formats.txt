@@ -1,0 +1,176 @@
+================================================================================
+ CHAPTER 3 - LESSON 3
+ EXPLORE MULTIPLE AD FORMATS
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  One prompt adds three more ad formats. Claude then asks you THREE product
+  questions and those three answers shape the app far more than any code does.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:08]  PROMPT 1  - three requests in one numbered list
+
+    I want to add more ads: 1) on app open; 2) interstitial when applying any wallpaper except starlit; 3) for starlight, i want a rewarded ad to unlock it.
+
+    NUMBER YOUR REQUESTS. It helps Claude, and it helps you - when the answer
+    comes back you can go through it point by point and know you skipped
+    nothing.
+
+    Note the typos ("starlight" vs "Starlit"). Claude worked out the right ID
+    anyway: "The ID is stars in both the remote catalog and the bundled
+    fallback, so the lock can key off that cleanly in both online and offline
+    mode."
+
+  Claude's reaction: "it's a meaty change." Sometimes that personality is
+  endearing, sometimes it is a bit annoying.
+
+
+--------------------------------------------------------------------------------
+ THE THREE DECISIONS THAT ACTUALLY BUILD YOUR APP
+--------------------------------------------------------------------------------
+
+  Claude's own framing at [00:50]:
+    "Three product decisions I can't infer from your description - they change
+     the build meaningfully, so let me ask rather than guess."
+
+  ------------------------------------------------------------------
+  DECISION 1 [00:52]
+  "Once someone watches the rewarded ad for Starlit Pines, how long does it
+   stay unlocked?"
+
+    A. PERMANENTLY
+       "They watch one ad, ever. The unlock survives app restarts. Friendliest,
+        and matches what 'unlock' normally means to users. Fewest ad
+        impressions of the three."
+
+    B. UNTIL THE APP CLOSES
+       "Unlocked for the current session; they re-watch the ad on the next cold
+        start. More impressions, mild recurring friction."
+
+    C. EVERY TIME THEY APPLY IT
+       "An ad before every single apply. Most impressions, most annoying -
+        users often uninstall over this."
+
+    I PICK: A - permanently.
+
+  ------------------------------------------------------------------
+  DECISION 2 [01:46]
+  "Where should the Starlit Pines lock actually bite?"
+
+    A. LOCK BADGE ON THE GRID TILE
+       "Tapping it opens an 'unlock' prompt instead of the preview. Once
+        unlocked it behaves like any other wallpaper. Literal reading of
+        'unlock it', clearest visual signal."
+
+    B. ON "SET WALLPAPER"
+       "They can open and admire the full-screen preview freely, but applying
+        it triggers the rewarded ad. Softer, but the lock is invisible until
+        they commit."
+
+    I PICKS: A - lock badge on the grid.
+
+    WHY: if the lock is invisible until they commit, the user taps for nothing
+    and gets annoyed. Now imagine 40% of your wallpapers are locked - people
+    would tap, check, go back, pick another, over and over.
+
+  ------------------------------------------------------------------
+  DECISION 3 [02:48]
+  When should the app-open ad fire?
+
+    A. EVERY FOREGROUND
+       "Shows on cold start and whenever the app returns from the background.
+        Standard AdMob app-open behaviour. I'll suppress it when returning from
+        an interstitial/rewarded ad, so you never get two [stacked]."
+
+    B. COLD START ONLY
+       "Never fires when resuming from the background. Noticeably fewer
+        impressions, but less intrusive."
+
+    I PICK: A - every foreground. He calls it "a bit aggressive" himself.
+
+    THE RISK, IN PLAIN ENGLISH: the user is on the sofa at 9pm, tired, half
+    watching Netflix. They open your app, glance at the TV, glance back, see an
+    ad and tap it thinking it is part of your app. They land on something else
+    entirely and you have lost them before they ever saw your wallpapers.
+    Great revenue, no users. Nobody wins - not you, not Google, not them.
+
+  ------------------------------------------------------------------
+
+  These choices are not make-or-break on their own. But string 5, 10, 20 of
+  them together and that is whether the app flies or falls.
+
+
+--------------------------------------------------------------------------------
+ THE WARNING CLAUDE GIVES AT THE END [07:48]
+--------------------------------------------------------------------------------
+
+  "One thing I want to flag: this is now a lot of ads for a wallpaper app..."
+
+  READ THAT AGAIN. The tool built exactly what you asked for AND told you it
+  was too much.
+
+  Two more things it flagged:
+    - "the app-open ad appears about a second after launch, so you briefly
+       glimpse the gallery first - a splash screen would make that feel
+       deliberate rather than like a pop-up"   -> that is lesson 4
+
+    - "the unlock is device-local, so clearing app data re-locks Starlit"
+
+  And the outstanding items: four ad units still on test IDs, EU consent flow
+  still missing, nothing committed.
+
+
+--------------------------------------------------------------------------------
+ SMART THINGS CLAUDE DID UNASKED
+--------------------------------------------------------------------------------
+
+  - The interstitial fires AFTER the wallpaper is actually applied, never
+    before: "the user gets what they asked for" first.
+
+  - Starlit is exempt from the interstitial because it already cost a video -
+    "so a wallpaper never charges the user twice".
+
+  - "Every show is also best-effort: if no ad is cached, the caller's
+    completion runs immediately, so an ad can never block the user from getting
+    what they asked for."
+
+  - It bumped Kotlin 2.0.21 -> 2.2.20 because the current ads SDK requires it,
+    and explained the alternative it rejected (pinning a year-old SDK).
+
+  - It noticed the confirmation snackbar wasn't showing after an apply and
+    fixed it before I said anything.
+
+
+--------------------------------------------------------------------------------
+ THE FOUR FORMATS YOU NOW HAVE
+--------------------------------------------------------------------------------
+
+  BANNER          top of the gallery. Low earnings, people ignore them.
+  APP OPEN        on every foreground. High impressions, high risk.
+  INTERSTITIAL    full screen after applying any wallpaper except Starlit.
+                  The main dish for most apps.
+  REWARDED        the user CHOOSES to watch to unlock Starlit. Best experience
+                  because they opted in - and typically the best earner.
+
+  How you mix them is up to you. Most people start with fewer ads and ramp up
+  once the first reviews are in. Start with too many, collect a few one-star
+  reviews, and your app is dead before it began.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+I want to add more ads: 1) on app open; 2) interstitial when applying any wallpaper except starlit; 3) for starlight, i want a rewarded ad to unlock it.
+
+--- THE FOLLOW-UP CLAUDE OFFERED (worth doing) ---
+add a frequency cap on the interstitial - at most one every couple of minutes, or every third apply
+
+================================================================================
+ The technical part was easy. The three questions in the middle were the job.
+================================================================================

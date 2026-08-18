@@ -1,0 +1,229 @@
+================================================================================
+ CHAPTER 3 - LESSON 6
+ ADD MORE FEATURES FOR EXTRA ENGAGEMENT (CATEGORIES + NATIVE ADS)
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  The longest lesson in the course. You add categories so people have a reason
+  to come back, plus a native in-feed ad. You also see, live, why WORKING IN
+  TWO SESSIONS AT ONCE is a bad idea.
+
+  This lesson has the single most important prompting move ... in the whole course:
+  ASK FOR THE PLAN BEFORE ANY CODE IS WRITTEN.
+
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:10]  PROMPT 1  - in the OLD session, taking Claude's compromise
+
+    yes only serve app-open ads on returns to the app. test on the connected phone, then commit and push
+
+    Three instructions in one line: the decision, how to verify it, and save it.
+
+
+[00:52]  PROMPT 2  - THE BIG ONE.
+
+    i want to add more categories inside the app like: nature, people, travel, summer. what would we need to do? don't execute, just tell me the plan. the goal for me is to give users a reason to come back more often and show more ads.
+
+    FOUR PARTS:
+      1. WHAT       - more categories: nature, people, travel, summer
+      2. THE ASK    - what would we need to do?
+      3. THE BRAKE  - don't execute, just tell me the plan
+      4. THE WHY    - give users a reason to come back AND show more ads
+
+    "DON'T EXECUTE, JUST TELL ME THE PLAN" is the phrase to memorize. It costs
+    you one cheap message and saves you from a 40-minute build in the wrong
+    direction.
+
+    And stating the GOAL is what makes Claude propose things you didn't think
+    of. Because I said "reason to come back + more ads", Claude came back
+    with in-feed native ads - an idea that was never in the prompt.
+
+
+[02:42]  PROMPT 3
+
+    let's go with the chips approach. start building
+
+
+[04:00]  PROMPT 4  - answering a numbered plan with a numbered reply
+
+    1 multiple tags. 2 yes horizontal chips. 3 yes. in-feed ads: yes, every 5 cells. also cap the number of interstitials per session in case a user applies a lot of wallpapers
+
+    ANSWER IN NUMBERS. I do it for myself as much as for Claude - it is how I make sure I have not skipped any of the feedback.
+
+
+[06:32]  PROMPT 5  - the second round of answers
+
+   1. i don't want to grow the git repo. 2 titles you choose them 3 interstitial cap yes 4 per session and 30s gap. 4 ok for the native in-feed ad
+
+    Note point 3: Claude had RECOMMENDED "max ~3-4 per session plus a ~60s
+    minimum gap between them". I deliberately did not mention a cap number
+    in my earlier prompt, to see whether Claude would propose one. It did.
+
+
+[06:50]  PROMPT 6
+
+    yes, start the code track
+
+
+[09:06]  PROMPT 7
+
+    yes install it
+
+
+[14:38]  PROMPT 8
+
+    one combined PR
+
+
+--------------------------------------------------------------------------------
+ DECISION POINTS
+--------------------------------------------------------------------------------
+
+[~04:00] From Claude's plan - two sub-decisions:
+         1. "One category per wallpaper, or multiple tags?"
+            Claude recommends MULTIPLE TAGS: "a beach shot legitimately lives in Travel and Summer."  -> I agree.
+
+         2. Keep an "All" tab?  -> yes.
+
+[~04:00] Ad placement options Claude offered - and the one it warned against:
+            "What I'd steer you away from: an interstitial on every category tap. 
+	    That trips AdMob's 'unexpected / excessive interstitial' policy (risking a serving limit or ban)."
+            Its recommendation: IN-FEED ADS - "a native/banner slot every ~6-8 grid cells. This scales impressions directly with how much
+            people scroll and browse."
+         -> I pick in-feed, every 5 cells.
+
+[~06:00] Repo size warning: "Originals are multi-MB; 20-30 of them is fine to
+         commit. If you'd rather not grow the git repo, I'll add images/ to
+         .gitignore." -> I do not want to grow the repo.
+
+[10:50]  Q: "Your folders are Architecture, Cars, Summer, Travel (not the
+             nature/people we first discussed). Use these as the category chips?"
+       
+	  Options:
+           - Yes, those 4  (Nature/People chips go away. Claude also offers to
+             fix the folder I misspelled as "arhitecture")
+           - Also keep Nature + People (6 chips, two of them empty)
+         -> I pick those 4.
+
+         GOOD CATCH BY CLAUDE: it noticed the folders on disk didn't match what
+         was discussed AND that one was misspelled.
+
+[11:14]  Q: "What about the 5 wallpapers already live?"
+         Options:
+           - Keep & retag where they fit  ("Turquoise Shore -> Summer + Travel;
+             Meadow Watch & Golden Granite -> Travel; Starlit Pines & Ancient
+             Roots show under 'All' only. Total becomes 45 wallpapers.")
+           - Remove them
+           - Keep, 'All' only
+         -> I pick keep & retag.
+
+[14:34]  Q: one combined PR, or split the two features?
+         -> one combined PR. Claude then REWROTE the PR description itself
+         because "a combined PR titled only 'Add AdMob ads' would be misleading."
+
+
+--------------------------------------------------------------------------------
+ DO NOT WORK IN TWO SESSIONS AT ONCE
+--------------------------------------------------------------------------------
+
+  While the first session was slowly removing the cold-start ad, I opened a
+  SECOND session to plan the categories. Feels efficient. It is not.
+
+  What went wrong, on camera:
+    - The second session read the code as it was AT THAT MOMENT - with the app-open ad still active. A photograph of a moving thing.
+    - Around the 10-minute mark it noticed the splash page had changed under it.
+    - Around 13 minutes it noticed the ads file had changed too, and had to re-read it before editing.
+    - The first session's work was never committed, which made it worse.
+
+  Claude handled it: "concurrent edits - while I was working a few things changed. My changes merged cleanly with them."
+
+  But that was luck plus a strong model. THERE ARE WAYS to orchestrate parallel work, but the chance of wasting your whole session is too high. Launch 2-3 apps the old-fashioned way before you try to optimize your time.
+
+
+--------------------------------------------------------------------------------
+ THE ARCHITECTURE INSIGHT WORTH STEALING
+--------------------------------------------------------------------------------
+
+  Claude's key recommendation in the plan:
+
+    "let the app render whatever categories the catalog declares - don't
+     hardcode 'Nature/People/Travel/Summer' in Kotlin. If the app reads the
+     categories array from the JSON, then adding a 5th category later (e.g.
+     'Minimal', 'Dark') is again a server-only change, no app release. That's
+     the whole retention engine you're describing."
+
+  Read that twice. It means every future category costs you an upload, not a
+  Play Store release and a week of waiting.
+
+  It also made the change backward-compatible on purpose: "old app versions
+  ignore the new fields, and the new app treats an old catalog (no categories)
+  as everything-under-'All'. No crash risk."
+
+
+--------------------------------------------------------------------------------
+ THINGS THAT DID NOT WORK, BY DESIGN
+--------------------------------------------------------------------------------
+
+  - The chips appeared with the OLD categories at first, because the hosting
+    hadn't been updated yet.
+
+  - "The in-feed ad won't show with the current 5 wallpapers. By design there's
+    no trailing ad, and no category currently exceeds 5 items."
+
+  - The ad cap doesn't show either - not enough content to hit it.
+
+  These are not bugs. Do not chase them.
+
+  ALSO: when Claude finally launches the app on the phone, DON'T start playing
+  with it while Claude is still working (look for the stop message in the chat
+  bar). Claude is taking screenshots and checking state - if it sees something
+  unexpected it can start "fixing" things that aren't broken.
+
+
+--------------------------------------------------------------------------------
+ THE ONE THING THAT NEEDED A CORRECTION AT THE END
+--------------------------------------------------------------------------------
+
+  I asked for a native ad after every 5 wallpapers. Because the wallpapers
+  are portrait, that leaves an awkward gap. Claude spotted it and recommended
+  every 6 instead. I agree:
+
+      change it to one native ad after 6 entries and then commit and push
+
+  A NATIVE AD is different from a standard banner - it tries to blend into your
+  app's own design, so it feels organic. Think of it as a bigger banner that
+  adapts to your layout. Note that Google's on-device validator popped up
+  "No implementation issues found" - that is its stamp that it is wired right.
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 ---
+yes only serve app-open ads on returns to the app. test on the connected phone, then commit and push
+
+--- 2 --- THE ONE TO MEMORISE
+i want to add more categories inside the app like: nature, people, travel, summer. what would we need to do? don't execute, just tell me the plan. the goal for me is to give users a reason to come back more often and show more ads.
+
+--- GENERIC VERSION ---
+i want to add <feature>. what would we need to do? don't execute, just tell me the plan. the goal for me is <business reason>.
+
+--- 3 ---
+let's go with the chips approach. start building
+
+--- 4 ---
+1 multiple tags. 2 yes horizontal chips. 3 yes. in-feed ads: yes, every 5 cells. also cap the number of interstitials per session in case a user applies a lot of wallpapers
+
+--- 5 ---
+1 i don't want to grow the git repo. 2 titles you choose them 3 interstitial cap yes 4 per session and 30s gap. 4 ok for the native in-feed ad
+
+--- 6 ---
+change it to one native ad after 6 entries and then commit and push
+
+================================================================================
+ Pause the video and READ the long replies. Skipping over key areas is exactly
+ how you make bad decisions.
+================================================================================

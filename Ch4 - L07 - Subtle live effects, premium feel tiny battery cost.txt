@@ -1,0 +1,135 @@
+================================================================================
+ CHAPTER 4 - LESSON 7
+ SUBTLE LIVE EFFECTS - PREMIUM FEEL, TINY BATTERY COST
+================================================================================
+
+WHAT HAPPENS IN THIS LESSON
+  Gentle moving effects on the VIP wallpapers - a real reason for people to
+  pay. And a trap hiding inside it that can genuinely destroy your app.
+
+--------------------------------------------------------------------------------
+ PROMPTS
+--------------------------------------------------------------------------------
+
+[00:02]  PROMPT 1  - notice the deliberate repetition
+
+    On the VIP category only, add a subtle confetti effect over the wallpaper. Keep it light - around fifteen to twenty small pieces, drifting down slowly. It must be gentle, not distracting. Very important - optimize it for battery. Pause the animation completely whenever the screen isn't visible or the app is in the background. I want a premium feel with almost no battery impact. Also add a switch in settings to turn effects off.
+
+    COUNT THE REPETITIONS: "subtle" twice. "battery" twice. "gentle", "light",
+    "slowly", "not distracting" - all pointing the same way. In five lines.
+
+    THAT IS NOT SLOPPY WRITING. THAT IS STEERING.
+
+    Here is what happens if you just type "add confetti": you get a party
+    popper. A hundred fast particles bouncing everywhere, it looks like a
+    website from 2005, and it eats twenty percent of someone's battery in an
+    afternoon. And Claude will have done nothing wrong - it built exactly what
+    you asked for.
+
+    THE WORD "SUBTLE" IS IMPORTANT
+
+--------------------------------------------------------------------------------
+ THE RULE 
+--------------------------------------------------------------------------------
+
+  NOTHING GETS AN APP UNINSTALLED AND ONE-STAR REVIEWED FASTER THAN DRAINING
+  SOMEONE'S BATTERY.
+
+  People notice when their phone gets hot or dies early, and they will hunt
+  down whatever app did it and delete it with genuine anger in their heart.
+
+  A moving effect that looks cool but drains the battery is not a feature, it's a problem!
+
+--------------------------------------------------------------------------------
+ THE HAPPY ACCIDENT: SAFE IS ALSO BEAUTIFUL
+--------------------------------------------------------------------------------
+
+  Subtle LOOKS more expensive. A screen exploding with fireworks looks cheap
+  and childish. A few gentle confetti pieces drifting down, or thin lines that
+  sway a little - that looks elegant, that looks premium.
+
+  The classy restaurants don't have flashing neon signs.
+
+  Less is more, and in this case less is also cheaper on the phone. They go
+  hand in hand.
+
+--------------------------------------------------------------------------------
+ THE GUARDRAILS - reuse these on ANY app
+--------------------------------------------------------------------------------
+
+  1. KEEP THE COUNT LOW - a dozen or two moving elements, not hundreds.
+  2. KEEP THE MOVEMENT SLOW - a drift, not a frantic dance.
+  3. ONLY ANIMATE WHEN THE USER IS LOOKING. Every redraw of something moving
+     costs power. A hundred fast particles adds up frighteningly quickly.
+     Fifteen slow pieces gently falling, the phone barely notices.
+  4. KEEP IT TO ONE SPECIAL PLACE (our VIP category), not smeared across the
+     whole app. SCARCITY IS PART OF WHY IT FEELS SPECIAL.
+
+  The biggest win is #3, and it is the one beginners never think of: when you
+  leave the screen or lock the phone, THE ANIMATION STOPS DEAD and costs
+  exactly zero. That is the single difference between a premium touch and a
+  battery complaint.
+
+
+--------------------------------------------------------------------------------
+ MATCH THE EFFECT TO YOUR AUDIENCE
+--------------------------------------------------------------------------------
+
+  Confetti is not the only answer:
+    - CONFETTI            celebratory. Good for a VIP unlock moment.
+    - SLOW MOVING LINES   calm and minimal. Great for moody, elegant wallpapers.
+    - SOFT FLOATING DOTS  same, quieter.
+    - A VERY SLOW DRIFT ON THE IMAGE ITSELF
+
+  Kids' app -> playful confetti. Meditation app -> slow calm lines.
+  TELL CLAUDE WHICH MOOD YOU ARE GOING FOR. It understands "calm and minimal"
+  perfectly well.
+
+
+--------------------------------------------------------------------------------
+ THE SWITCH IN SETTINGS - why it is in the prompt
+--------------------------------------------------------------------------------
+
+  [~07:00] Some people love movement, some find any movement distracting, and
+  some are simply very protective of their battery.
+
+  A toggle that says "animated effects, on or off" makes all three groups happy
+  and protects you from angry reviews - for the price of one line in the prompt.
+
+  Notice what the settings screen is quietly becoming: THE PLACE WHERE YOU HAND
+  CONTROL BACK TO PEOPLE. Notifications, offers, and now effects.
+
+
+--------------------------------------------------------------------------------
+ HOW TO TEST THIS ONE PROPERLY
+--------------------------------------------------------------------------------
+
+  This is the entire risk of the feature, so do it properly:
+
+  1. Leave the effect running for a good while. Does the phone get warm? Does
+     the battery drop faster than normal?
+  2. LOCK THE SCREEN and confirm the effect truly STOPS rather than quietly
+     carrying on in the background.
+  3. If anything feels heavy, go straight back to Claude:
+        make it lighter, fewer pieces, slower movement
+
+  It is always better to err on the side of TOO SUBTLE.
+
+
+--------------------------------------------------------------------------------
+ COPY-PASTE BLOCK
+--------------------------------------------------------------------------------
+
+--- 1 --- (swap the effect and the category for yours)
+On the VIP category only, add a subtle confetti effect over the wallpaper. Keep it light - around fifteen to twenty small pieces, drifting down slowly. It must be gentle, not distracting. Very important - optimize it for battery. Pause the animation completely whenever the screen isn't visible or the app is in the background. I want a premium feel with almost no battery impact. Also add a switch in settings to turn effects off.
+
+--- FOR A CALMER MOOD ---
+On the VIP category only, add slow, thin lines drifting across the wallpaper. Calm and minimal, around fifteen elements, very slow. Very important - optimize it for battery. Pause the animation completely whenever the screen isn't visible or the app is in the background. Also add a switch in settings to turn effects off.
+
+--- IF IT FEELS HEAVY ---
+make it lighter, fewer pieces, slower movement
+
+================================================================================
+ Build the magic first, then sell it. That is why this lesson comes BEFORE
+ onboarding - screen two of the onboarding needs something to show off.
+================================================================================
